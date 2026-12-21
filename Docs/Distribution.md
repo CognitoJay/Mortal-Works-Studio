@@ -1,6 +1,14 @@
-# Distribution record · Windows preview 0.8.0.1
+# Mortal Works Studio · Distribution record
 
 Created and developed by Jeremy Robb (CognitoJay).
+
+## Browser preview and repository
+
+I built the [interactive site](https://cognitojay.github.io/Mortal-Works-Studio/) around two neutral character meshes derived from my Windows presets. The site serves the fitting code, models, fonts, editor captures, scene previews and film from this repository. I use [three.js 0.180.0](https://github.com/mrdoob/three.js/tree/r180) for rendering, orbit controls and GLB import and export. The [three.js MIT license](../Preview/vendor/THREE-LICENSE.txt) accompanies the bundled library. The browser processes a local GLB on your device.
+
+I publish [selected Windows source](../Source/README.md) alongside the browser project. Original code, character assets and artwork remain © Jeremy Robb. The bundled notices apply to their respective components.
+
+## Windows preview 0.8.0.1
 
 I packaged the Windows application, local fitting tools, two character presets and selected Studio assets for this preview. Original project material remains © Jeremy Robb. This download does not grant a general license to redistribute my character assets, software or artwork. Third-party components retain their respective licenses.
 
@@ -19,4 +27,4 @@ I packaged the Windows application, local fitting tools, two character presets a
 
 ## Development references
 
-The [credits](../CREDITS.md) and [study notes](Study-notes.md) also describe earlier experiments. I excluded the Mazat and VRoid catalogue, ActionForge pack and derived performances, the private Midnight Tango scene, Atlas assets, private projects and user-supplied media from this download.
+The [credits](../CREDITS.md) and [study notes](Study-notes.md) also describe earlier experiments. I excluded the Mazat and VRoid catalogue, ActionForge pack and derived performances, the private Midnight Tango scene, Atlas assets, private projects and user-supplied media from the public editions.

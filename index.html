@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a18">
+<title>Mortal Works Studio · Rig a character in your browser</title>
+<meta name="description" content="Try body and face rigging in your browser. Pose a character, animate an expression and export a GLB. An independent project by Jeremy Robb.">
+<meta property="og:title" content="Mortal Works Studio · From mesh to performance">
+<meta property="og:image" content="https://cognitojay.github.io/Mortal-Works-Studio/Preview/assets/cover.jpg">
+<link rel="icon" href="Preview/assets/prism.svg"><link rel="stylesheet" href="Preview/studio.css">
+<script type="module" src="Preview/show.mjs"></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="logo" href="#home"><img src="Preview/assets/prism.svg" alt="">Mortal Works<span>Studio</span></a>
+<nav><a href="#lab">Rig lab</a><a href="#tour">Lookbook</a><a href="#stage">Studio</a><a href="#code">Source</a></nav>
+<a class="button ghost" href="https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest">Windows <span>↓</span></a></div></header>
+<main id="home">
+<section class="hero">
+<div class="heroart" aria-hidden="true"><video id="portrait" autoplay loop playsinline muted poster="Preview/assets/portrait.jpg" src="Preview/assets/expression.mp4"></video></div>
+<div class="wrap lead">
+<div class="eyebrow"><i></i> Mortal Works Studio &nbsp;/&nbsp; Interactive edition</div>
+<h1>From mesh to<br><em>performance.</em></h1>
+<p>Build a rig, shape a smile and export your first take. Start with Elara, Cael or your own GLB. Your model stays on your device.</p>
+<div class="actions"><a class="button main" href="#lab">Try the riggers <span>↗</span></a><button class="button watch" id="watch"><span>▶</span> Watch 30 seconds</button></div>
+</div>
+<div class="wrap herofoot"><span>Created by <a href="https://github.com/CognitoJay">Jeremy Robb</a></span><button id="motion" aria-label="Pause face animation">Ⅱ &nbsp; Face rig &nbsp; / &nbsp; Elara</button></div>
+</section>
+<div class="wrap">
+<section id="lab">
+<div class="sectionhead"><div><div class="eyebrow">01 &nbsp;/&nbsp; Live 3D</div><h2>Rig a character.</h2></div><p>Choose a model, adjust the blue guides and build the rig. Pose it, then save your take as a GLB. No install or sign-in.</p></div>
+<div id="labFrame" class="lab">
+<aside class="left">
+<div class="cap">Character</div>
+<div class="duo" id="people"><button data-actor="elara" aria-pressed="true"><img src="Preview/assets/elara.webp" alt="">Elara</button><button data-actor="cael" aria-pressed="false"><img src="Preview/assets/cael.webp" alt="">Cael</button></div>
+<button class="outline" id="choose">＋ &nbsp; Open local GLB</button><input type="file" hidden id="upload" accept=".glb,model/gltf-binary">
+<details id="inputHelp"><summary>Model requirements</summary><p>Choose one unrigged, upright human in a neutral A or T pose, facing +Z with Y up. Use a self-contained GLB under 64 MB and up to 550,000 vertices. No existing animations, morphs, compression or linked textures. The preview centers the character at 1.78 m. Use the desktop fitters for fingers and more precise corrections.</p></details>
+<div class="cap split">Fit</div>
+<div class="switch" id="kind"><button data-mode="both" aria-pressed="true">Both</button><button data-mode="face">Face</button><button data-mode="body">Body</button></div>
+<div class="flags"><label><input id="displayGuides" type="checkbox" checked> Show guides</label><label><input id="ink" type="checkbox"> Anime ink</label></div>
+<button class="button main wide" id="solve" disabled>Build rig <span>→</span></button>
+<p id="stats" class="sub">Getting the model ready…</p>
+</aside>
+<div id="viewport" aria-label="Interactive character viewport">
+<canvas id="view"></canvas><canvas id="guide" aria-label="Drag blue markers to fit the face and body"></canvas>
+<div class="viewtop"><strong id="modelName">Elara</strong><div class="switch" id="zoom"><button data-view="body">Body</button><button data-view="face" aria-pressed="true">Face</button><button data-view="free">Orbit</button></div></div>
+<div id="loading" role="status"><span></span><b>Preparing 3D view</b></div>
+<div class="viewbase"><button id="resetGuides">Reset guides</button><span id="guideHint">Drag the landmarks</span><button id="fullscreen" title="Expand the rig lab" aria-label="Expand the rig lab">⛶</button></div>
+</div>
+<aside class="right"><div class="cap" id="controltitle">Performance</div>
+<div id="notice" aria-live="polite">Build a rig to unlock the controls.</div>
+<div id="sliders"></div><div class="actions small"><button class="outline" id="play" disabled>▶ Test motion</button><button class="outline" id="reset" disabled>Reset</button></div>
+<button class="button main wide" id="export" disabled>Export GLB <span>↓</span></button></aside>
+</div>
+<div class="labnote"><span id="status" role="status">Models load when this section comes into view.</span><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Preview/fit.mjs">Read the browser fitter ↗</a></div>
+<p class="fine">The web fitter creates up to 21 joints and four expressions. Export a pose to include a 2.6-second take. Reset to export the neutral rig. Anime ink changes the viewport only. For detailed finger weights, eyelids, video tracking and scene editing, use the Windows edition.</p>
+</section>
+<section id="tour"><div class="sectionhead"><div><div class="eyebrow">02 &nbsp;/&nbsp; Windows lookbook</div><h2>Inside the editor.</h2></div><p>Explore 14 captures from the Windows preview. Follow a character through modeling, hand fitting, facial animation and export.</p></div>
+<div class="tour" tabindex="0" aria-label="Windows lookbook. Use left and right arrows to browse.">
+<div class="tabs" id="chapters"></div>
+<button class="shot" id="zoomShot" title="View full-size screenshot"><img id="screen" src="Review/Public/01-face-rig.jpg" alt="Facial rigging controls" loading="lazy"></button>
+<div class="tourbar"><div><div id="tourCount" class="eyebrow"></div><h3 id="shotTitle"></h3><p id="shotNote"></p></div><div class="actions"><button id="prev" aria-label="Previous capture">←</button><button id="next" aria-label="Next capture">→</button></div></div>
+<div id="strip"></div></div>
+</section>
+<section id="stage"><div class="sectionhead"><div><div class="eyebrow">03 &nbsp;/&nbsp; Studio</div><h2>Choose a setting.</h2></div><p>Preview nine sets and eight backdrops. In the desktop editor, stage up to four actors, link partners, lock their feet to the floor and cut between cameras.</p></div>
+<div class="stagegrid"><div class="setshot"><img id="setArt" src="Preview/assets/crown.webp" alt="Crownfall" loading="lazy"><div><div id="type" class="eyebrow">3D set</div><h3 id="setTitle">Crownfall</h3></div></div>
+<div><div id="locations" class="switch"><button data-cat="0" aria-pressed="true">3D sets</button><button data-cat="1">Backdrops</button></div><div id="places"></div></div></div>
+</section>
+<section id="code"><div class="sectionhead"><div><div class="eyebrow">04 &nbsp;/&nbsp; Source code</div><h2>Under the skin.</h2></div><p>The Windows fitters are available as runnable Python. The browser uses a lighter JavaScript implementation. See how each one works.</p></div>
+<div class="cards">
+<a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Source/Engine/portrait04.py#L230"><img src="Preview/assets/face-card.webp" alt="Facial markers" loading="lazy"><h3>Face rig <span>↗</span></h3><p>Read surface relief, locate landmarks and form editable expressions.</p></a>
+<a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Source/Engine/bind04.py#L483"><img src="Preview/assets/hand-card.webp" alt="Finger joints" loading="lazy"><h3>Body rig <span>↗</span></h3><p>Place anatomical guides, estimate joint positions and distribute skin weights.</p></a>
+<a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Source/Project/director/motion_transfer.gd#L138"><img src="Preview/assets/body-card.webp" alt="Body skeleton" loading="lazy"><h3>Motion transfer <span>↗</span></h3><p>Account for different rest poses when transferring a gesture between actors.</p></a>
+</div>
+<div class="end"><div><div class="eyebrow">Windows x64 &nbsp; / &nbsp; 0.8.0.1</div><h2>Take it into Studio.</h2><p>Get the full editor, optional motion tracking, Belen Gisele’s credited Tango sample and the offline lookbook.</p></div><a class="button main" href="https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest">Windows release <span>↓</span></a></div>
+</section>
+<footer><div>Created and developed by <b>Jeremy Robb</b> (CognitoJay).</div><nav><a href="https://github.com/CognitoJay/Mortal-Works-Studio">GitHub</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/CREDITS.md">Credits</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Docs/Study-notes.md">Study notes</a><a href="Preview/vendor/THREE-LICENSE.txt">Three.js</a></nav></footer>
+</div></main>
+<dialog id="viewer"><button id="close" aria-label="Close viewer">×</button><video id="film" controls playsinline preload="none" src="Preview/assets/studio.mp4"></video><img id="large" alt="Full-size editor capture" hidden></dialog>
+</body></html>
