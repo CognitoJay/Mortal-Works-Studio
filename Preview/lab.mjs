@@ -1,5 +1,5 @@
 import * as T from './vendor/three.mjs';
-import {checkGLB,unpack,guides,build,pose,rest,clips,bodyNames,faceNames,H} from './fit.mjs';
+import {checkGLB,unpack,guides,build,pose,rest,clips,bodyNames,faceNames,H} from './fit.mjs?v=2';
 
 const $=id=>document.getElementById(id);
 const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
@@ -268,7 +268,7 @@ export function init(){
       }
       checkGLB(buf);
       const gltf=await new T.GLTFLoader(manager).parseAsync(buf,'');
-      const next=unpack(gltf.scene);
+      const next=unpack(gltf.scene,gltf.parser);
       for(const {mat} of next.parts)if(mat.isMeshStandardMaterial)mat.onBeforeCompile=inkShader;
       const previous=model;
       model=next;actor=id;$('modelName').textContent=examples[id]||file.name.replace(/\.glb$/i,'').slice(0,42);
@@ -306,16 +306,32 @@ export function init(){
     begin=performance.now();playing=true;$('play').textContent='Ⅱ Stop';draw();
   };
   $('reset').onclick=()=>{stop();values={...rest};pose(fit,values);controls();hint('At rest. Set a pose to include an animation.');draw()};
+  $('cancelFile').onclick=()=>$('delivery').close();
+  $('delivery').onclose=()=>{
+    const url=$('saveFile').href;
+    $('saveFile').removeAttribute('href');setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
+  $('saveFile').onclick=()=>setTimeout(()=>$('delivery').close(),0);
   $('export').onclick=async()=>{
     stop();wait('Writing GLB…');await paint();
     try{
       const animations=clips(fit,values);
       const data=await new T.GLTFExporter().parseAsync(fit.group,{binary:true,animations,trs:true,maxTextureSize:2048});
-      const a=document.createElement('a');
+      // Check the serialized file before offering it for download.
+      const header=new DataView(data);
+      const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,header.getUint32(12,true))));
+      const joints=doc.skins?.[0]?.joints.length||0;
+      const morphs=Math.max(...doc.meshes.map(m=>m.primitives[0].targets?.length||0));
+      if(header.getUint32(8,true)!==data.byteLength||joints!==(body()?21:0)||morphs!==(face()?4:0)||
+        (doc.animations?.length||0)!==animations.length)throw Error('Export check failed. Rebuild the rig and try again.');
+      const summary=describe()+(animations.length?' · 2.6 s take':' · neutral pose')+' · '+(data.byteLength/1048576).toFixed(1)+' MB';
+      const a=$('saveFile'),name=$('filename');
       a.href=URL.createObjectURL(new Blob([data],{type:'model/gltf-binary'}));
-      a.download='Mortal-Works-'+(examples[actor]||'Character')+'.glb';
-      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-      status('GLB ready · '+describe()+(animations.length?' · 2.6 s take':' · neutral pose')+' · '+(data.byteLength/1048576).toFixed(1)+' MB');
+      name.value='Mortal-Works-'+(examples[actor]||'Character');
+      name.oninput=()=>{a.download=(name.value.trim().replace(/[<>:"/\\|?*]/g,'-').replace(/\.glb$/i,'')||'Character')+'.glb'};
+      name.oninput();
+      $('contents').textContent=summary;
+      $('delivery').showModal();status('GLB checked · '+summary);
     }catch(e){status('Could not export this rig. '+String(e.message).slice(0,135))}
     finally{pose(fit,values);wait('')}
   };

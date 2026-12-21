@@ -186,3 +186,21 @@ dialog::backdrop{background:#020611e8;backdrop-filter:blur(5px)}
   .end{padding:22px}#sliders{grid-template-columns:1fr 1fr;gap:15px 21px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+#delivery{width:min(92vw,460px);padding:32px 28px;border-radius:5px 22px 5px 17px;background:linear-gradient(130deg,#10274d,#050c1c)}
+#delivery h3{margin:12px 0}
+#delivery p{font-size:15px;margin-bottom:24px}
+.filename{display:flex;margin:6px 0 24px;align-items:center;gap:6px}
+#filename{min-width:0;flex:auto;background:#040d23;border:1px solid #315680;border-radius:4px;padding:10px}
+#delivery .outline{padding-inline:15px}
+#lab{scroll-margin-top:9px}
+@media(min-width:871px) and (max-height:830px){
+  .top{height:60px}html{scroll-padding-top:62px}
+  .lab{min-height:536px}
+  aside{padding:14px 18px;gap:10px}
+  #sliders{gap:6px}
+  .duo img{height:82px}
+  .flags{gap:8px}
+  .split{margin-top:0;padding-top:11px}
+}
+@media(min-width:871px) and (min-height:831px){#lab{scroll-margin-top:115px}}

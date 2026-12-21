@@ -38,7 +38,7 @@ export function checkGLB(buf) {
   return count;
 }
 
-export function unpack(scene) {
+export function unpack(scene,parser) {
   scene.updateMatrixWorld(true);
   const parts=[],bounds=new T.Box3();
   let count=0;
@@ -55,7 +55,9 @@ export function unpack(scene) {
     geo.computeBoundingBox();bounds.union(geo.boundingBox);
     count+=geo.attributes.position.count;
     const mat=o.material;mat.side=T.DoubleSide;
-    parts.push({geo,mat,label:o.name||'Surface'});
+    const source=parser?.associations?.get(o)?.meshes;
+    const meshName=parser?.json?.meshes[source]?.name||'';
+    parts.push({geo,mat,label:[meshName,o.name||'Surface'].join(' ')});
   });
   if(!count||count>550000)throw Error('Use a single static character under 550,000 vertices.');
   const center=bounds.getCenter(new V()),size=bounds.getSize(new V());
@@ -84,7 +86,7 @@ export function guides(model,actor) {
   const y=male?1.655:1.641,l=male?1.585:1.578;
   const faceZ=z+(male?.125:.115);
   const g={Hips:[0,.916,z],Spine:[0,1.122,z-.006],Chest:[0,1.288,z-.009],Neck:[0,1.445,z],Head:[0,1.534,z+.007],
-    Shoulder:[male?.196:.16,1.411,z-.006],Elbow:[elbow,1.18+.223*t,z-.03],Wrist:[wrist,.975+.42*t,z+.018],
+    Shoulder:[male?.196:.16,1.411,z-.006],Elbow:[elbow,1.18+.223*t,z+(male?.001:-.03)],Wrist:[wrist,.975+.42*t,z+(male?.078:.027)],
     Knee:[male?.132:.11,.512,z+.012],Ankle:[male?.14:.13,.114,z-.024],
     Eye:[.032,y,faceZ],Brow:[.034,y+.024,faceZ],Nose:[0,y-.032,faceZ+.025],Lip:[0,l,faceZ+.009],Corner:[.025,l+.002,faceZ+.002],Chin:[0,l-.038,faceZ-.004]};
   if(!sample){
@@ -136,8 +138,9 @@ function weights(geo,g,sk,label){
     const t=clamp(((x-a[0])*dx+(y-a[1])*dy+(z-a[2])*dz)/(dx*dx+dy*dy+dz*dz+1e-10));
     return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy,z-a[2]-t*dz);
   };
-  const top=/Atelier_Tops|Groom|BrowFibres|Lashes/i.test(label);
-  const lock=/Groom|BrowFibres|Lashes/i.test(label);
+  const trunk=/Atelier_(Tops|Bottoms|Shoes)|Groom|BrowFibres|Lashes/i.test(label);
+  const distal=wr.map((coord,i)=>coord+(coord-el[i])*.96);
+  const lock=/Groom|BrowFibres|Lashes|^Hair\b/i.test(label);
   for(let i=0;i<a.count;i++){
     const x=Math.abs(a.getX(i)),y=a.getY(i),z=a.getZ(i),ext=a.getX(i)>0?'L':'R';
     const j=i*4;
@@ -147,14 +150,19 @@ function weights(geo,g,sk,label){
     else if(y>=g.Neck[1]-.125){b=2;c=3;t=smooth(g.Neck[1]-.09,g.Neck[1]+.025,y)*(1-smooth(.061,.135,x))}
     else if(y>=g.Spine[1]+.014){b=1;c=2;t=smooth(g.Spine[1]+.014,g.Chest[1],y)}
     else if(y>g.Hips[1]){t=smooth(g.Hips[1],g.Spine[1],y)}
-    else if(y>g.Knee[1]+.09){b=0;c=index['Thigh'+ext];t=1-smooth(g.Hips[1]-.124,g.Hips[1]+.003,y)}
+    else if(y>g.Knee[1]+.09){b=0;c=index['Thigh'+ext];t=(1-smooth(g.Hips[1]-.154,g.Hips[1]+.003,y))*(1-smooth(g.Hips[1]-.24,g.Hips[1]-.10,y)*(1-smooth(0,.063,x)))}
     else if(y>g.Ankle[1]+.078){b=index['Thigh'+ext];c=b+1;t=1-smooth(g.Knee[1]-.086,g.Knee[1]+.09,y)}
     else if(y>.066){b=index['Shin'+ext];c=b+1;t=1-smooth(g.Ankle[1]-.04,g.Ankle[1]+.078,y)}
     else{b=index['Foot'+ext];c=b+1;t=smooth(g.Ankle[2]+.099,g.Ankle[2]+.161,z)}
-    if(!top && x>sh[0]-.068 && y>Math.min(wr[1],el[1])-.23){
-      const d=Math.min(distance(x,y,z,sh,el),distance(x,y,z,el,wr));
-      const outer=smooth(sh[0]+.005,sh[0]+.09,x);
-      arm=Math.max(smooth(.134,.048,d)*smooth(sh[0]-.06,sh[0]+.021,x),outer*smooth(.225,.125,d));
+    if(!trunk && !lock && x>sh[0]-.08 && y>Math.min(wr[1],el[1])-.36){
+      // Continue past the wrist so the fingers never blend back toward the pelvis.
+      const d=Math.min(distance(x,y,z,sh,el),distance(x,y,z,el,distal));
+      const lateral=smooth(sh[0]-.046,sh[0]+.037,x);
+      const lower=smooth(el[1]+.016,el[1]-.15,y);
+      const band=smooth(.17,.082,d)*lateral;
+      const hand=smooth(Math.max(.211,wr[0]-.146),Math.max(.26,wr[0]-.071),x)*smooth(.321,.182,d);
+      const limit=smooth(.174,.222,x);
+      arm=Math.max(hand,band*(1-lower*(1-limit)));
       if(arm>0){
         const elbowT=((x-el[0])*(wr[0]-sh[0])+(y-el[1])*(wr[1]-sh[1]))/Math.max(.001,Math.hypot(wr[0]-sh[0],wr[1]-sh[1]));
         const wristT=((x-wr[0])*(wr[0]-el[0])+(y-wr[1])*(wr[1]-el[1]))/Math.max(.001,Math.hypot(wr[0]-el[0],wr[1]-el[1]));

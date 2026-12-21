@@ -7,8 +7,8 @@
 <meta name="description" content="Try body and face rigging in your browser. Pose a character, animate an expression and export a GLB. An independent project by Jeremy Robb.">
 <meta property="og:title" content="Mortal Works Studio · From mesh to performance">
 <meta property="og:image" content="https://cognitojay.github.io/Mortal-Works-Studio/Preview/assets/cover.jpg">
-<link rel="icon" href="Preview/assets/prism.svg"><link rel="stylesheet" href="Preview/studio.css">
-<script type="module" src="Preview/show.mjs"></script>
+<link rel="icon" href="Preview/assets/prism.svg"><link rel="stylesheet" href="Preview/studio.css?v=2">
+<script type="module" src="Preview/show.mjs?v=2"></script>
 </head>
 <body>
 <header><div class="wrap top"><a class="logo" href="#home"><img src="Preview/assets/prism.svg" alt="">Mortal Works<span>Studio</span></a>
@@ -26,9 +26,9 @@
 <div class="wrap herofoot"><span>Created by <a href="https://github.com/CognitoJay">Jeremy Robb</a></span><button id="motion" aria-label="Pause face animation">Ⅱ &nbsp; Face rig &nbsp; / &nbsp; Elara</button></div>
 </section>
 <div class="wrap">
-<section id="lab">
+<section id="rigging">
 <div class="sectionhead"><div><div class="eyebrow">01 &nbsp;/&nbsp; Live 3D</div><h2>Rig a character.</h2></div><p>Choose a model, adjust the blue guides and build the rig. Pose it, then save your take as a GLB. No install or sign-in.</p></div>
-<div id="labFrame" class="lab">
+<div id="lab"></div><div id="labFrame" class="lab">
 <aside class="left">
 <div class="cap">Character</div>
 <div class="duo" id="people"><button data-actor="elara" aria-pressed="true"><img src="Preview/assets/elara.webp" alt="">Elara</button><button data-actor="cael" aria-pressed="false"><img src="Preview/assets/cael.webp" alt="">Cael</button></div>
@@ -75,5 +75,11 @@
 </section>
 <footer><div>Created and developed by <b>Jeremy Robb</b> (CognitoJay).</div><nav><a href="https://github.com/CognitoJay/Mortal-Works-Studio">GitHub</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/CREDITS.md">Credits</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Docs/Study-notes.md">Study notes</a><a href="Preview/vendor/THREE-LICENSE.txt">Three.js</a></nav></footer>
 </div></main>
+<dialog id="delivery" aria-labelledby="deliveryTitle">
+<div class="eyebrow">Binary glTF &nbsp; / &nbsp; 2.0</div><h3 id="deliveryTitle">Your rig is ready.</h3>
+<p id="contents"></p>
+<label for="filename">File name</label><div class="filename"><input id="filename" maxlength="72" autocomplete="off" spellcheck="false"><span>.glb</span></div>
+<div class="actions"><a id="saveFile" class="button main" download>Save GLB <span>↓</span></a><button id="cancelFile" class="outline">Back to rig</button></div>
+</dialog>
 <dialog id="viewer"><button id="close" aria-label="Close viewer">×</button><video id="film" controls playsinline preload="none" src="Preview/assets/studio.mp4"></video><img id="large" alt="Full-size editor capture" hidden></dialog>
 </body></html>
