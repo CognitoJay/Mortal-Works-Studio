@@ -89,23 +89,24 @@ setting(0);
 let started=false;
 async function load(){
   if(started)return;started=true;
-  try{(await import('./lab.mjs?v=3')).init()}
+  try{(await import('./lab.mjs?v=4')).init()}
   catch(err){
     $('loading').hidden=true;$('stats').textContent='3D view unavailable.';
     $('notice').textContent='Enable WebGL 2 in a recent browser and reload. You can still watch the film and explore the lookbook.';
     $('status').textContent='Could not start the 3D view. Check your browser and connection.';
+    $('stageInfo').textContent='Live actor preview needs WebGL 2.';
     console.error(err);
   }
 }
-const observer=new IntersectionObserver(([e])=>{if(e.isIntersecting){observer.disconnect();load()}},{rootMargin:'160px'});
-observer.observe($('labFrame'));
+const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load()}},{rootMargin:'160px'});
+observer.observe($('labFrame'));observer.observe($('stageView'));
 function route(){
   const page=location.hash.match(/^#tour\/(\d+)$/);
   if(page){
     show(Math.min(shots.length,Math.max(1,Number(page[1])))-1);
     $('tour').scrollIntoView({block:'start',behavior:'instant'});
   }
-  if(location.hash==='#lab')load();
+  if(location.hash==='#lab'||location.hash==='#stage')load();
   if(location.hash==='#film'&&!viewer.open)openViewer(true);
 }
 window.addEventListener('hashchange',route);route();

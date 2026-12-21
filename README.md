@@ -10,7 +10,7 @@
 
 I built Mortal Works so I could start with a static character, give her a performance and still change the smile halfway through a shot.
 
-**Try it in your browser.** Fit a skeleton, shape an expression and save an animated GLB. Start with Elara or Cael, or open a model from your computer. No download or account is needed to get started. Your model stays on your device.
+**Try it in your browser.** Fit a skeleton, shape an expression, preview a scene and save an animated GLB. Start with Elara or Cael, or open a model from your computer. No download or account is needed to get started. Your model stays on your device.
 
 ### Your first take
 
@@ -44,7 +44,9 @@ I recorded the Windows editor fitting an unrigged Elara, testing her face and fi
 
 [![Elara reaching toward the mountains on Crownfall’s terrace. Open the Studio location gallery.](Review/Public/12-studio.jpg)](https://cognitojay.github.io/Mortal-Works-Studio/#stage)
 
-[**Explore nine 3D sets and eight backdrops**](https://cognitojay.github.io/Mortal-Works-Studio/#stage) &nbsp;·&nbsp; [See the same action at Beacon Point](https://cognitojay.github.io/Mortal-Works-Studio/#tour/13)
+[**Play your take on set**](https://cognitojay.github.io/Mortal-Works-Studio/#stage) &nbsp;·&nbsp; [See the same action at Beacon Point](https://cognitojay.github.io/Mortal-Works-Studio/#tour/13)
+
+In the browser, choose a still view of one of nine sets or eight backdrops. Select **Play on set**, drag your actor across the frame and try a different size or speed. The GLB keeps the character and motion. Scene placement and speed are for preview.
 
 In the Windows editor, place up to four actors, assign motions and link partners so they move together. Lock feet to the floor, adjust timing and cut between cameras. Export the rig and clips as GLB or record the scene as a movie.
 
@@ -63,7 +65,7 @@ For movement from reference, [set up local tracking](Docs/Motion-tools.md), orde
 
 ## Windows studio
 
-The [browser edition](https://cognitojay.github.io/Mortal-Works-Studio/) includes the live body and face riggers, pose playback, GLB export, ink preview and interactive galleries. For character sculpting, wardrobe editing, individual finger controls, reference tracking and scene direction, use the **[portable Windows x64 release](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest)**.
+The [browser edition](https://cognitojay.github.io/Mortal-Works-Studio/) includes the live body and face riggers, pose playback, GLB export, ink shading and a single-actor stage preview. For character sculpting, wardrobe editing, individual finger controls, reference tracking and scene direction, use the **[portable Windows x64 release](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest)**.
 
 <details>
 <summary><strong>Install and run the Windows preview</strong></summary>

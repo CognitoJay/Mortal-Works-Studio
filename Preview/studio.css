@@ -204,3 +204,18 @@ dialog::backdrop{background:#020611e8;backdrop-filter:blur(5px)}
   .split{margin-top:0;padding-top:11px}
 }
 @media(min-width:871px) and (min-height:831px){#lab{scroll-margin-top:115px}}
+
+.setshot>div{pointer-events:none;background:linear-gradient(transparent,#0206149c);text-shadow:0 1px 6px #000}
+.setshot:has(canvas:not([hidden]))>div{padding:40px 15px 13px;background:linear-gradient(transparent,#02061477)}
+.setshot:has(canvas:not([hidden])) h3{font-size:clamp(18px,1.7vw,27px)}
+#performer{cursor:grab;touch-action:pan-y}
+#performer:active{cursor:grabbing}
+.stageTools,.stageTools label{display:flex;gap:12px;align-items:center}
+.stageTools{padding:16px 0 5px;gap:24px;flex-wrap:wrap}
+.stageTools label{font-size:14px;color:#c1d5ef;flex:1}
+.stageTools input{min-width:75px;width:100%}
+.stageTools .button{font-size:15px;padding:12px 23px}
+#speed{font:inherit;background:#0c2038;border:1px solid #315680;padding:7px 10px;border-radius:4px;color:white}
+#perform{min-width:169px}
+@media(max-width:870px){.stageTools{gap:12px}.stageTools label{min-width:145px}}
+@media(max-width:690px){.stageTools label{min-width:42%;flex-direction:column;align-items:flex-start;gap:4px}.stageTools .button{min-width:100%}.stageTools label:last-of-type{flex-direction:row;align-items:center;gap:8px}.setshot:has(canvas:not([hidden])) .eyebrow{display:none}}

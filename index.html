@@ -6,9 +6,13 @@
 <title>Mortal Works Studio · Rig a character in your browser</title>
 <meta name="description" content="Try body and face rigging in your browser. Pose a character, animate an expression and export a GLB. An independent project by Jeremy Robb.">
 <meta property="og:title" content="Mortal Works Studio · From mesh to performance">
-<meta property="og:image" content="https://cognitojay.github.io/Mortal-Works-Studio/Preview/assets/cover.jpg">
-<link rel="icon" href="Preview/assets/prism.svg"><link rel="stylesheet" href="Preview/studio.css?v=3">
-<script type="module" src="Preview/show.mjs?v=3"></script>
+<meta property="og:image" content="https://cognitojay.github.io/Mortal-Works-Studio/Preview/assets/share.jpg">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Elara with Mortal Works facial rigging guides">
+<meta property="og:description" content="Fit a character, mix a pose and export an animated GLB in your browser. An independent project by Jeremy Robb.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="Preview/assets/prism.svg"><link rel="stylesheet" href="Preview/studio.css?v=4">
+<script type="module" src="Preview/show.mjs?v=4"></script>
 </head>
 <body>
 <header><div class="wrap top"><a class="logo" href="#home"><img src="Preview/assets/prism.svg" alt="">Mortal Works<span>Studio</span></a>
@@ -51,7 +55,7 @@
 <div id="sliders"></div><div class="actions small"><button class="outline" id="play" disabled>▶ Test motion</button><button class="outline" id="reset" disabled>Reset</button></div>
 <button class="button main wide" id="export" disabled>Export GLB <span>↓</span></button></aside>
 </div>
-<div class="labnote"><span id="status" role="status">Models load when this section comes into view.</span><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Preview/fit.mjs">Read the browser fitter ↗</a></div>
+<div class="labnote"><span id="status" role="status">Models load when this section comes into view.</span><a href="#stage">Try this take on a set ↓</a></div>
 <p class="fine">The web fitter creates up to 21 joints and four expressions. Export a pose to include a 2.6-second take. Reset to export the neutral rig. Anime ink changes the viewport only. For detailed finger weights, eyelids, video tracking and scene editing, use the Windows edition.</p>
 </section>
 <section id="tour"><div class="sectionhead"><div><div class="eyebrow">02 &nbsp;/&nbsp; Windows lookbook</div><h2>Inside the editor.</h2></div><p>Explore 14 captures from the Windows preview. Follow a character through modeling, hand fitting, facial animation and export.</p></div>
@@ -61,9 +65,16 @@
 <div class="tourbar"><div><div id="tourCount" class="eyebrow"></div><h3 id="shotTitle"></h3><p id="shotNote"></p></div><div class="actions"><button id="prev" aria-label="Previous capture">←</button><button id="next" aria-label="Next capture">→</button></div></div>
 <div id="strip"></div></div>
 </section>
-<section id="stage"><div class="sectionhead"><div><div class="eyebrow">03 &nbsp;/&nbsp; Studio</div><h2>Choose a setting.</h2></div><p>Preview nine sets and eight backdrops. In the desktop editor, stage up to four actors, link partners, lock their feet to the floor and cut between cameras.</p></div>
-<div class="stagegrid"><div class="setshot"><img id="setArt" src="Preview/assets/crown.webp" alt="Crownfall" loading="lazy"><div><div id="type" class="eyebrow">3D set</div><h3 id="setTitle">Crownfall</h3></div></div>
+<section id="stage"><div class="sectionhead"><div><div class="eyebrow">03 &nbsp;/&nbsp; Studio</div><h2>Choose a setting.</h2></div><p>Play your take against still views of nine sets and eight backdrops. Drag the actor across the scene. The Windows editor adds 3D staging, linked performers, floor locking and camera cuts.</p></div>
+<div class="stagegrid"><div id="stageView" class="setshot"><img id="setArt" src="Preview/assets/crown.webp" alt="Crownfall" loading="lazy"><canvas id="performer" aria-label="Move the actor left or right" hidden></canvas><div><div id="type" class="eyebrow">3D set</div><h3 id="setTitle">Crownfall</h3></div></div>
 <div><div id="locations" class="switch"><button data-cat="0" aria-pressed="true">3D sets</button><button data-cat="1">Backdrops</button></div><div id="places"></div></div></div>
+<div class="stageTools">
+<button id="perform" class="button main" disabled>▶ Play on set</button>
+<label>Position <input type="range" id="locationX" min="14" max="86" value="53"></label>
+<label>Size <input type="range" id="actorSize" min="37" max="83" value="67"></label>
+<label>Speed <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<button id="clearStage" class="outline" disabled>Hide actor</button></div>
+<div class="labnote"><span id="stageInfo" role="status">Preparing the actor…</span><a href="#lab">Edit your take ↗</a></div>
 </section>
 <section id="code"><div class="sectionhead"><div><div class="eyebrow">04 &nbsp;/&nbsp; Source code</div><h2>Under the skin.</h2></div><p>The Windows fitters are available as runnable Python. The browser uses a lighter JavaScript implementation. See how each one works.</p></div>
 <div class="cards">

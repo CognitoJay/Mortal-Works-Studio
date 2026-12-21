@@ -1,1 +1,6 @@
+# The bundled Three.js build is third-party. The fitters and editor excerpts are project source.
 Preview/vendor/** linguist-vendored
+Source/**/*.py linguist-detectable
+Source/**/*.gd linguist-detectable
+Source/**/*.gdshader* linguist-detectable
+Preview/*.mjs linguist-detectable

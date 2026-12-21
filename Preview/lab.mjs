@@ -1,4 +1,5 @@
 import * as T from './vendor/three.mjs';
+import {stage} from './stage.mjs';
 import {checkGLB,unpack,guides,build,pose,rest,clips,bodyNames,faceNames,H} from './fit.mjs?v=2';
 
 const $=id=>document.getElementById(id);
@@ -54,6 +55,16 @@ export function init(){
   let model,fit,g,actor,mode='both',view='face',framing='face',w=0,h=0,ratio=1;
   let ready=false,busy=false,pending=false,playing=false,begin=0,onScreen=true;
   let values={...rest},handles=[],drag=null;
+  const preview=stage(renderer,scene,draw,async()=>{
+    if(busy||!model)return false;
+    if(!ready)await $('solve').onclick();
+    if(!ready)return false;
+    stop();
+    if(!Object.values(values).some(Boolean)){
+      values=demonstration();$('displayGuides').checked=false;controls();refresh();
+    }
+    return true;
+  });
   const status=t=>{$('status').textContent=t};
   const hint=t=>{$('notice').textContent=t};
   const body=()=>mode!=='face',face=()=>mode!=='body';
@@ -72,6 +83,7 @@ export function init(){
     $('guideHint').textContent=view==='free'?'Drag to orbit · Scroll to zoom':guided()?'Drag the landmarks':ready?'Rig fitted':'Front view';
     $('stats').textContent=model?model.count.toLocaleString('en-US')+' vertices':'Choose a character';
     canvas.classList.toggle('edit',guided()&&!busy);
+    preview.sync(busy,!!model);
     orbit.enabled=view==='free'&&!busy;
     select('kind','mode',mode);select('zoom','view',view);select('people','actor',actor);
     draw();
@@ -105,16 +117,18 @@ export function init(){
   new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;if(onScreen)draw()}).observe(box);
   orbit.addEventListener('change',draw);
   function draw(){
-    if(pending||!onScreen)return;pending=true;
+    if(pending||(!onScreen&&!preview.active))return;pending=true;
     requestAnimationFrame(now=>{
       pending=false;
-      if(!onScreen||!fit)return;
-      if(playing){
-        const t=(now-begin)*.001%2.6;
+      if(!fit||busy)return;
+      const sample=t=>{
         const a=.5-.5*Math.cos(Math.PI*clamp(t<1.7?t/.8:(2.6-t)/.9,0,1));
         const v={};for(const k in values)v[k]=values[k]*a;
-        pose(fit,v);draw();
-      }
+        pose(fit,v);
+      };
+      if(preview.active&&ready){preview.render(now,sample);pose(fit,values)}
+      if(!onScreen)return;
+      if(playing){sample((now-begin)*.001%2.6);draw()}
       renderer.render(scene,cam);drawGuides();
     });
   }
@@ -187,7 +201,7 @@ export function init(){
     }
   }
   function edit(reset=false){
-    stop();values={...rest};ready=false;
+    stop();preview.hide();values={...rest};ready=false;
     if(!model)return;
     if(reset)g=guides(model,actor);
     if(fit?.sk||fit?.targets.length||reset)replace(build(model,g,{face:false,body:false}));
@@ -305,7 +319,7 @@ export function init(){
     $('displayGuides').checked=false;refresh();
     begin=performance.now();playing=true;$('play').textContent='Ⅱ Stop';draw();
   };
-  $('reset').onclick=()=>{stop();values={...rest};pose(fit,values);controls();hint('At rest. Set a pose to include an animation.');draw()};
+  $('reset').onclick=()=>{stop();preview.hide();values={...rest};pose(fit,values);controls();hint('At rest. Set a pose to include an animation.');draw()};
   $('cancelFile').onclick=()=>$('delivery').close();
   $('delivery').onclose=()=>{
     const url=$('saveFile').href;

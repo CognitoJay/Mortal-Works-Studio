@@ -11,6 +11,8 @@ I built this preview to make a complete fitting pass possible in a browser. Elar
 3. [Fit the character](fit.mjs). Body fitting builds a 21-joint skeleton with up to four influences per vertex. Face fitting writes four relative shape keys for a smile, jaw opening, blink and brow raise. The two passes can run independently.
 4. [Animate and export](lab.mjs). A pose becomes a 2.6-second clip with a return to rest. Reset the controls to save a neutral GLB. I check the serialized joint, expression and clip counts before offering the file. Textures may be resized to 2048 pixels. Ink shading stays in the viewer.
 
+[Play the take on set](https://cognitojay.github.io/Mortal-Works-Studio/#stage) to see the result in context. The [stage preview](stage.mjs) reuses the rig and draws it over a still image. It keeps the feet at a fixed height in the frame as you resize the actor. Speed and placement are local preview controls.
+
 The character should face +Z with Y up. Start with a neutral expression and arms clear of the torso. The preview fits human proportions. Loose sleeves, joined limbs and faces hidden by hair can give poor results. The [Windows edition](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest) adds finger fitting, more facial controls and detailed correction tools.
 
 ## Run locally
