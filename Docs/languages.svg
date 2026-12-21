@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 146" width="1000" height="146" role="img" aria-labelledby="title amounts">
+  <title id="title">Mortal Works Studio · Public source by size</title>
+  <desc id="amounts">Python 58.8%, JavaScript 13.0%, GDShader 11.0%, GDScript 7.3%, CSS 5.0%, HTML 4.9%. Based on 351,413 source bytes at 7153ddb.</desc>
+  <style>
+    text { font: 600 24px "Segoe UI", Arial, sans-serif; fill: #eef6ff }
+    .amount { text-anchor: end; fill: #95eaff; font-variant-numeric: tabular-nums }
+  </style>
+  <path d="M0 0H980L1000 20V146H16L0 130Z" fill="#091830"/>
+  <path d="M335 55V123M661 55V123" stroke="#274368"/>
+  <g>
+    <rect x="26.00" y="21" width="555.77" height="15" fill="#3572A5"/>
+    <rect x="583.77" y="21" width="120.85" height="15" fill="#f1e05a"/>
+    <rect x="706.62" y="21" width="102.27" height="15" fill="#478CBF"/>
+    <rect x="810.89" y="21" width="67.59" height="15" fill="#355570"/>
+    <rect x="880.48" y="21" width="44.97" height="15" fill="#663399"/>
+    <rect x="927.45" y="21" width="44.55" height="15" fill="#e34c26"/>
+  </g>
+  <g>
+    <circle cx="35" cy="65" r="8" fill="#3572A5" stroke="#ffffff" stroke-opacity=".24" stroke-width="1.5"/>
+    <text x="55" y="72">Python</text><text x="318" y="72" class="amount">58.8%</text>
+    <circle cx="361" cy="65" r="8" fill="#f1e05a" stroke="#ffffff" stroke-opacity=".24" stroke-width="1.5"/>
+    <text x="381" y="72">JavaScript</text><text x="644" y="72" class="amount">13.0%</text>
+    <circle cx="687" cy="65" r="8" fill="#478CBF" stroke="#ffffff" stroke-opacity=".24" stroke-width="1.5"/>
+    <text x="707" y="72">GDShader</text><text x="970" y="72" class="amount">11.0%</text>
+    <circle cx="35" cy="112" r="8" fill="#355570" stroke="#ffffff" stroke-opacity=".24" stroke-width="1.5"/>
+    <text x="55" y="119">GDScript</text><text x="318" y="119" class="amount">7.3%</text>
+    <circle cx="361" cy="112" r="8" fill="#663399" stroke="#ffffff" stroke-opacity=".24" stroke-width="1.5"/>
+    <text x="381" y="119">CSS</text><text x="644" y="119" class="amount">5.0%</text>
+    <circle cx="687" cy="112" r="8" fill="#e34c26" stroke="#ffffff" stroke-opacity=".24" stroke-width="1.5"/>
+    <text x="707" y="119">HTML</text><text x="970" y="119" class="amount">4.9%</text>
+  </g>
+</svg>

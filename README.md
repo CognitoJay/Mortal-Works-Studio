@@ -54,6 +54,10 @@ For movement from reference, [set up local tracking](Docs/Motion-tools.md), orde
 
 ## Inside the riggers
 
+[![Public source by size. Python 58.8%, JavaScript 13.0%, GDShader 11.0%, GDScript 7.3%, CSS 5.0%, HTML 4.9%.](Docs/languages.svg)](https://api.github.com/repos/CognitoJay/Mortal-Works-Studio/languages)
+
+*GitHub counted 351,413 bytes across 39 source files in [this snapshot](https://github.com/CognitoJay/Mortal-Works-Studio/tree/7153ddbd612df03d41acd41f593e60761ce554a0). The bundled three.js library is excluded. [Live counts](https://api.github.com/repos/CognitoJay/Mortal-Works-Studio/languages)*
+
 I wrote the desktop fitters in [Python](Source/Engine/rig.py) and the animation tools in [GDScript](Source/Project/director/motion_transfer.gd). [GDShader](Source/Project/visage/portrait.gdshader) draws the facial overlay. The browser fitter runs in [JavaScript](Preview/fit.mjs), with [HTML](index.html) and [CSS](Preview/studio.css) for the controls.
 
 | Explore | Follow the implementation |
