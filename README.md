@@ -22,7 +22,7 @@ I built Mortal Works to take a character from a static mesh to a performance. Yo
 
 ## From import to export
 
-The [demo](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/Mortal-Works-30s.mp4) starts with an unrigged Elara GLB. I recorded the editor as it fitted the model, animated the face and fingers, staged a reach and exported the rig. I shortened processing time and hid the local save path. I reopened that export in Blender and found 61 joints and 37 animation clips. Results depend on the input mesh.
+The [demo](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/Mortal-Works-30s.mp4) starts with an unrigged Elara GLB. I recorded the editor as it fitted the model, animated the face and fingers, staged a reach and exported the rig. I shortened processing time and hid the local save path. I reopened that export in Blender and found 61 joints and 36 animation clips. Results depend on the input mesh.
 
 ![Elara performing a reach on the Crownfall terrace](Review/Public/12-studio.jpg)
 
