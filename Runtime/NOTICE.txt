@@ -1,0 +1,1 @@
+This is an isolated CPython runtime and selected wheels for Mortal Works. No changes to interpreter or package code. The search paths in python313._pth point to local application folders. The numba command line entry point is omitted. See LICENSE.txt, Lib/*dist-info licenses, package notices, and Sources.json for original downloads and digests.

@@ -1,0 +1,33 @@
+# Mortal Works · Credits
+
+**Created and developed by Jeremy Robb (CognitoJay).**
+
+I built Mortal Works to take a character from a static model to a performance. I’m grateful to the artists, developers and researchers whose work helped me put those steps together.
+
+## Tools and character assets
+
+| Credit | How I used the work |
+| --- | --- |
+| [Godot Engine contributors](https://godotengine.org/license/), including Juan Linietsky and Ariel Manzur | I built the editor, 3D preview and Windows application in Godot. [Engine notices](Godot-Licenses.txt) |
+| [Tencent Hunyuan 3D](https://3d.hunyuan.tencent.com/) | I started with Hunyuan base meshes for Elara and Cael, then built the sculpting, fitting and rigging controls around them. |
+| [Kevin Ngo · Handcraft](https://github.com/kevintngo/handcraft/tree/af2c578e6489afe88bf5dcc092a5da5cac11be68) | I adapted the hand animations into an optional layer for individual fingers. [Handcraft license](Handcraft/LICENSE) · [three.js authors’ notice](Handcraft/NOTICE) |
+| [Google MediaPipe](https://github.com/google-ai-edge/mediapipe) | I use its pose and hand trackers to find joints in pictures and video. |
+| [DWPose authors](https://github.com/IDEA-Research/DWPose) and [Megvii · YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) | I use YOLOX to locate two performers and DWPose to follow their joints. [Model files](https://huggingface.co/yzd-v/DWPose/tree/main) |
+| [Microsoft ONNX Runtime](https://onnxruntime.ai/), [DirectML](https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html) and [OpenCV](https://opencv.org/) | I use ONNX Runtime to run the tracking models, DirectML for Windows GPU acceleration and OpenCV to estimate camera movement. |
+| [FFmpeg contributors](https://ffmpeg.org/) | I use ffprobe to inspect recordings and FFmpeg to read frames and export movies. |
+
+## Motion study and private prototypes
+
+**[Maravilla Labs LLC · Mazat](https://github.com/maravillalabs/mazat)** helped me build the first anime wardrobe. I used Mazat’s tools to assemble characters from parts made with **[pixiv · VRoid Studio](https://vroid.com/en/studio/guidelines)**. I kept the original artists’ credits and asset notices wherever available. Some avatars had no author listed.
+
+**ActionForge** provided the motion pack I studied for walking, weight shifts and arm movement. I adapted clips from it for private samples, including the anime idle and greeting.
+
+**[Belen Gisele · *Tango*](https://commons.wikimedia.org/wiki/File:Tango.ogv)** was my reference for *Midnight Tango*. I used the first 39.8 seconds, brightened the image and removed the audio. I then estimated the dancers’ movements and transferred the performance to Ice and Jay. The excerpt, study frames and adapted dance motion retain the [CC BY-SA 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/) license. I created the score separately. This download includes the [edited reference excerpt](Docs/Tango.md). Ice and Jay’s finished performance stays in my private build. [Full license](https://creativecommons.org/licenses/by-sa/3.0/legalcode)
+
+I used **[World Labs · Atlas](https://atlas.worldlabs.ai/)** for the Lantern Market survey and two background images, and **[Terrain3D](https://github.com/TokisanGames/Terrain3D)** to shape the coastline at Beacon Point. My earlier Greywater work supplied actors and sets for staging tests. I also used OpenAI image generation for background art.
+
+## Development and inspiration
+
+I used [Blender](https://www.blender.org/) and the [Python](https://www.python.org/) scientific and imaging libraries to prepare models, fit rigs and test exports. [Humanoit](https://github.com/azakhary/humanoit) by [Avetis](https://github.com/azakhary) influenced the editing controls and the way I approached eyes, hands and clothing. [Neural Face Rigging](https://arxiv.org/abs/2305.08296) inspired my work on editable facial expressions. I also explored masks and guide cages in earlier prototypes and evaluated [NeDO](https://github.com/Ni-zav/nedo-blender) for clothing simulation.
+
+My [study notes](Docs/Study-notes.md) explain what I learned from each project. The [distribution record](Docs/Distribution.md) lists the files and licenses for this edition.
