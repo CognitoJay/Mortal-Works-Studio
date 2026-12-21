@@ -4,7 +4,7 @@
 
 I built Mortal Works to take a character from a static mesh to a performance. You can fit a skeleton, correct individual fingers, shape an expression and send the character straight to a stage. The rig stays editable across those steps.
 
-**[Download for Windows x64](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest)** · [Watch the 30-second demo](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/Mortal-Works-30s.mp4) · [Lookbook](Docs/Lookbook.md) · [Study notes](Docs/Study-notes.md) · [Credits](CREDITS.md)
+**[Download for Windows x64](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest)** · [Watch the 30-second demo](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/Mortal-Works-30s.mp4) · [Body and face riggers](Source/README.md) · [Lookbook](Docs/Lookbook.md) · [Study notes](Docs/Study-notes.md) · [Credits](CREDITS.md)
 
 ![Elara with editable facial landmarks in Mortal Works](Review/Public/01-face-rig.jpg)
 
@@ -19,6 +19,12 @@ I built Mortal Works to take a character from a static mesh to a performance. Yo
 | Hand fitting | Facial animation |
 | --- | --- |
 | ![Individual finger guides](Review/Public/08-body-rig.jpg) | ![Smile preview](Review/Public/09-face-rig.jpg) |
+
+## How the riggers work
+
+Start with the [combined Python pipeline](Source/Engine/rig.py#L136). The [body rigger](Source/Engine/bind04.py#L483) estimates joints and binds the mesh. The [face rigger](Source/Engine/portrait04.py#L230) finds facial landmarks and builds editable expressions. I ran this code on the demo mesh and verified that its GLB matched the editor export byte for byte.
+
+[Run the fitters on your own GLB](Source/README.md) · [Read the face overlay shader](Source/Project/studio/chart.gdshaderinc#L19) · [Explore motion transfer](Source/Project/director/motion_transfer.gd#L138)
 
 ## From import to export
 
