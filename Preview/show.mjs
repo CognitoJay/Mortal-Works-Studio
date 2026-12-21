@@ -89,7 +89,7 @@ setting(0);
 let started=false;
 async function load(){
   if(started)return;started=true;
-  try{(await import('./lab.mjs?v=2')).init()}
+  try{(await import('./lab.mjs?v=3')).init()}
   catch(err){
     $('loading').hidden=true;$('stats').textContent='3D view unavailable.';
     $('notice').textContent='Enable WebGL 2 in a recent browser and reload. You can still watch the film and explore the lookbook.';
@@ -100,6 +100,11 @@ async function load(){
 const observer=new IntersectionObserver(([e])=>{if(e.isIntersecting){observer.disconnect();load()}},{rootMargin:'160px'});
 observer.observe($('labFrame'));
 function route(){
+  const page=location.hash.match(/^#tour\/(\d+)$/);
+  if(page){
+    show(Math.min(shots.length,Math.max(1,Number(page[1])))-1);
+    $('tour').scrollIntoView({block:'start',behavior:'instant'});
+  }
   if(location.hash==='#lab')load();
   if(location.hash==='#film'&&!viewer.open)openViewer(true);
 }

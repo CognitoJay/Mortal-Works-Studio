@@ -1,51 +1,87 @@
+[![Mortal Works Studio. Elara with facial landmarks. Try the live riggers.](Preview/assets/cover.jpg)](https://cognitojay.github.io/Mortal-Works-Studio/#lab)
+
+<div align="center">
+
+**[Rig a character online](https://cognitojay.github.io/Mortal-Works-Studio/#lab) &nbsp; · &nbsp; [Watch the 30-second film](https://cognitojay.github.io/Mortal-Works-Studio/#film) &nbsp; · &nbsp; [Explore the lookbook](https://cognitojay.github.io/Mortal-Works-Studio/#tour) &nbsp; · &nbsp; [Read the code](Source/README.md)**
+
+</div>
+
 # Mortal Works Studio
 
-**Created and developed by Jeremy Robb (CognitoJay).**
+I built Mortal Works so I could start with a static character, give her a performance and still change the smile halfway through a shot.
 
-I built Mortal Works to take a character from a static mesh to a performance. You can fit a skeleton, correct individual fingers, shape an expression and send the character straight to a stage. The rig stays editable across those steps.
+**Try it in your browser.** Fit a skeleton, shape an expression and save an animated GLB. Start with Elara or Cael, or open a model from your computer. No download or account is needed to get started. Your model stays on your device.
 
-**[Download for Windows x64](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest)** · [Watch the 30-second demo](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/Mortal-Works-30s.mp4) · [Body and face riggers](Source/README.md) · [Lookbook](Docs/Lookbook.md) · [Study notes](Docs/Study-notes.md) · [Credits](CREDITS.md)
+### Your first take
 
-![Elara with editable facial landmarks in Mortal Works](Review/Public/01-face-rig.jpg)
+1. **[Open the rig lab](https://cognitojay.github.io/Mortal-Works-Studio/#lab)** and choose **Both**, **Face** or **Body**. Switch between the two front views to check the blue guides. Drag a guide to correct the fit on both sides.
+2. **Build rig** unlocks the pose controls. Try a head turn with a raised brow, then lift the arms. Use **Orbit** to check the pose from the side.
+3. **Test motion** plays the character from rest into your pose and back. Choose **Export GLB → Save GLB** for a 2.6-second take. Choose **Reset** before export to keep the rig at rest.
 
-## Try it in five minutes
+<details>
+<summary><strong>Bringing your own model?</strong></summary>
 
-1. Open **[Releases](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest)** and download **Mortal-Works-Studio-0.8.0.1-Windows-x64.zip**. GitHub’s automatic source archives contain the presentation and documentation only.
-2. Extract the entire ZIP into a short, writable folder. Run **Start Mortal Works.cmd**. The portable preview is unsigned. Verify the ZIP against the release checksum before running it.
-3. In **Create**, choose Elara or Cael. Adjust the face or body and try **Wardrobe**. For your own model, open **Build rig**, choose an upright neutral GLB and select **Body + face**.
-4. Test a grip in **Body rig**. In **Face rig**, move a brow or combine a smile with a blink. In **Motion**, scrub through an action and choose **Add to Studio**.
-5. Try Crownfall or Beacon Point, place the actor and frame the shot. To save the character and clips, return to **Motion → Export → Export rigged GLB**. Studio records the scene separately.
+Use a current WebGL 2 browser and a self-contained, uncompressed GLB under 64 MB with up to 550,000 vertices. Start with one upright, unrigged human in an A or T pose, facing +Z with Y up. Embed any textures. Remove existing animations, weights and shape keys.
 
-| Hand fitting | Facial animation |
+The browser centers the character, scales it to 1.78 m and fits up to 21 joints and four expressions. Check the result on your mesh, especially around the eyes, shoulders and hands. [How the browser fitter works](Preview/README.md)
+
+</details>
+
+## From a smile to a scene
+
+[![Three animated editor captures showing Elara’s facial landmarks, individual fingers closing into a grip and a reach. Play the full film.](Preview/assets/performance.webp)](https://cognitojay.github.io/Mortal-Works-Studio/#film)
+
+[**Watch the Windows editor in 30 seconds**](https://cognitojay.github.io/Mortal-Works-Studio/#film) &nbsp;·&nbsp; [Browse 14 full-size captures](https://cognitojay.github.io/Mortal-Works-Studio/#tour)
+
+I recorded the Windows editor fitting an unrigged Elara, testing her face and fingers, staging a reach in Crownfall and exporting the result. I shortened processing time and hid the local save path. When I reopened that GLB in Blender, it contained **61 joints, 14 facial controls and 36 animation clips**. Those counts describe this particular desktop export.
+
+| [Shape the character](https://cognitojay.github.io/Mortal-Works-Studio/#tour/2) | [Fit the hands](https://cognitojay.github.io/Mortal-Works-Studio/#tour/8) |
+| :--- | :--- |
+| [![Elara in the character editor](Review/Public/02-create.jpg)](https://cognitojay.github.io/Mortal-Works-Studio/#tour/2) | [![Finger guides and knuckle placement](Review/Public/08-body-rig.jpg)](https://cognitojay.github.io/Mortal-Works-Studio/#tour/8) |
+| Adjust proportions, hair, skin and makeup. Change garment colors, trim and fabric finish, then [preview anime ink](https://cognitojay.github.io/Mortal-Works-Studio/#tour/6). | Correct the knuckles, curl individual fingers and test a grip. Blend facial expressions, save poses and scrub an action frame by frame. |
+
+### Direct a performance
+
+[![Elara reaching toward the mountains on Crownfall’s terrace. Open the Studio location gallery.](Review/Public/12-studio.jpg)](https://cognitojay.github.io/Mortal-Works-Studio/#stage)
+
+[**Explore nine 3D sets and eight backdrops**](https://cognitojay.github.io/Mortal-Works-Studio/#stage) &nbsp;·&nbsp; [See the same action at Beacon Point](https://cognitojay.github.io/Mortal-Works-Studio/#tour/13)
+
+In the Windows editor, place up to four actors, assign motions and link partners so they move together. Lock feet to the floor, adjust timing and cut between cameras. Export the rig and clips as GLB or record the scene as a movie.
+
+For movement from reference, [set up local tracking](Docs/Motion-tools.md), order a sequence of pictures or choose a video. With two performers, match each person to an actor. Try the included [*Tango* excerpt by Belen Gisele](Docs/Tango.md). Check the result when limbs cross or feet disappear from view. A single camera can lose contact or swap performers.
+
+## Inside the riggers
+
+| Explore | Follow the implementation |
 | --- | --- |
-| ![Individual finger guides](Review/Public/08-body-rig.jpg) | ![Smile preview](Review/Public/09-face-rig.jpg) |
+| [Browser lab](Preview/README.md) | [Landmarks, joint weights and expression fields](Preview/fit.mjs) · [Viewport, playback and GLB export](Preview/lab.mjs) |
+| [Windows body fitter](Source/Engine/bind04.py#L483) | [Anatomical guides](Source/Engine/anatomy04.py#L68) · [Skin weights](Source/Engine/bind04.py#L279) |
+| [Windows face fitter](Source/Engine/portrait04.py#L230) | [Feature detection](Source/Engine/markers04.py#L101) · [Expression targets](Source/Engine/portrait04.py#L319) · [Face grid shader](Source/Project/studio/chart.gdshaderinc#L19) |
+| [Motion transfer](Source/Project/director/motion_transfer.gd#L138) | [Rest poses and joint alignment](Source/Project/director/motion_transfer.gd#L138) · [Directing a shot](Source/Project/director/direction.gd#L67) |
 
-## How the riggers work
+[**Run the Python fitters**](Source/README.md#run-the-python-fitters) on your own model. On the film’s input, the [combined pipeline](Source/Engine/rig.py#L136) produced a byte-for-byte match for the Windows editor’s GLB.
 
-Start with the [combined Python pipeline](Source/Engine/rig.py#L136). The [body rigger](Source/Engine/bind04.py#L483) estimates joints and binds the mesh. The [face rigger](Source/Engine/portrait04.py#L230) finds facial landmarks and builds editable expressions. I ran this code on the demo mesh and verified that its GLB matched the editor export byte for byte.
+## Windows studio
 
-[Run the fitters on your own GLB](Source/README.md) · [Read the face overlay shader](Source/Project/studio/chart.gdshaderinc#L19) · [Explore motion transfer](Source/Project/director/motion_transfer.gd#L138)
+The [browser edition](https://cognitojay.github.io/Mortal-Works-Studio/) includes the live body and face riggers, pose playback, GLB export, ink preview and interactive galleries. For character sculpting, wardrobe editing, individual finger controls, reference tracking and scene direction, use the **[portable Windows x64 release](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest)**.
 
-## From import to export
+<details>
+<summary><strong>Install and run the Windows preview</strong></summary>
 
-The [demo](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/Mortal-Works-30s.mp4) starts with an unrigged Elara GLB. I recorded the editor as it fitted the model, animated the face and fingers, staged a reach and exported the rig. I shortened processing time and hid the local save path. I reopened that export in Blender and found 61 joints and 36 animation clips. Results depend on the input mesh.
+1. Download [Mortal-Works-Studio-0.8.0.1-Windows-x64.zip](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/Mortal-Works-Studio-0.8.0.1-Windows-x64.zip). The app is unsigned. Compare its SHA-256 with [the published checksums](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/SHA256SUMS.txt) before opening it.
+2. Extract the whole ZIP to a short, writable folder. Keep the folders together and run **Start Mortal Works.cmd**. The core editor works offline. The ZIP also contains **Lookbook.html**.
+3. Choose **Create** for the presets or **Build rig → Body + face** to fit a neutral GLB. Use **Motion → Add to Studio** to stage an actor. Choose **Motion → Export → Export rigged GLB** to save the character and clips.
 
-![Elara performing a reach on the Crownfall terrace](Review/Public/12-studio.jpg)
+**Setup Motion.cmd** installs optional tracking and movie tools. Blender is optional for Blender-specific operations. For a portable Blender install, set **MW_BLENDER** to the full path of its executable.
 
-## What’s included
+The main branch contains the browser project and selected desktop source. The Windows application is packaged separately in the named release ZIP. Anime ink is a viewport effect. The private avatar catalogue and motion packs are excluded from both public editions.
 
-- **Character editing** with two presets, adjustable proportions, fitted singlets, jeans and sneakers, dyes and fabric finishes.
-- **Body and face fitting** with editable landmarks, finger controls, expression mixing, saved poses and animated GLB export.
-- **Studio** with nine 3D sets, eight backdrops, local model import, linked performers, floor locking, camera cuts and timeline controls.
-- **Optional motion tracking** from ordered images or video. Run **Setup Motion.cmd** once for the relevant tools. Try [Belen Gisele’s Tango](Docs/Tango.md) from the Samples folder. [Motion setup](Docs/Motion-tools.md)
-- **Offline lookbook** with 14 actual editor captures. Open **Lookbook.html** in the extracted folder.
+</details>
 
-## Preview limits
+---
 
-This Windows x64 preview works best with an upright, full-body model, separated fingers and a neutral expression. Examine the fit before using it in production. A single camera can lose hand contact or confuse overlapping performers. **Anime ink** is a viewport effect for the two starter characters. The full third-party anime catalogue and its separate avatar workflow remain in private development.
+**Created and developed by [Jeremy Robb (CognitoJay)](https://github.com/CognitoJay).**
 
-The core editor and GLB workflow run locally. Blender is optional for Blender files. For a portable Blender installation, set the **MW_BLENDER** environment variable to the absolute path of its executable. Keep the application folders together and back up your work before changing versions.
+[Study notes](Docs/Study-notes.md) · [Credits](CREDITS.md) · [Distribution and licenses](Docs/Distribution.md) · [Report a problem](https://github.com/CognitoJay/Mortal-Works-Studio/issues)
 
-[Project credits](CREDITS.md) · [Research and development notes](Docs/Study-notes.md) · [Distribution record](Docs/Distribution.md) · [Report a bug](https://github.com/CognitoJay/Mortal-Works-Studio/issues)
-
-If you report a problem, include your Windows version, graphics card, input format and the step where it happened. Please leave private models and personal file paths out of public reports.
+For a bug report, include the edition, browser or Windows version, graphics card and steps to reproduce. Keep personal paths and private models out of public reports.

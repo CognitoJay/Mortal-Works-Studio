@@ -85,7 +85,7 @@ input[type=checkbox]{width:16px;height:16px}
 #viewport:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#8cc2ff14 1px,transparent 1px),linear-gradient(90deg,#8cc2ff14 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,#000,transparent 41%,transparent 60%,#000)}
 canvas{position:absolute;inset:0;width:100%;height:100%;outline:0}
 #guide{pointer-events:none}
-#guide.edit{pointer-events:auto;touch-action:pan-y;cursor:crosshair}
+#guide.edit{pointer-events:auto;touch-action:none;cursor:crosshair}
 .viewtop,.viewbase{position:absolute;left:0;right:0;padding:14px 17px;gap:8px;pointer-events:none;background:linear-gradient(#031025b8,transparent);font-size:14px}
 .viewtop{top:0}
 #modelName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

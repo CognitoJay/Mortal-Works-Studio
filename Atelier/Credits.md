@@ -6,4 +6,4 @@ I built the fitted singlet, black jeans and sneakers for Elara and Cael. I used 
 
 I designed the parts in this public catalogue for Mortal Works. My earlier work with Maravilla Labs’ Mazat helped me understand how to assemble a modular wardrobe. I kept that private catalogue and its third-party avatar assets out of this edition.
 
-The application stores the part identifiers and source hashes in the exported model’s metadata. A character made with imported artwork may have separate credits and usage terms.
+The Windows editor stores the part identifiers and source hashes in the exported model’s metadata. A character made with imported artwork may have separate credits and usage terms.

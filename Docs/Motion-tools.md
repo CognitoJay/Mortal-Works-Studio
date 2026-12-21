@@ -1,6 +1,8 @@
-# Optional motion tools
+# Optional motion tools for Windows
 
-For character editing, body and face fitting, GLB export and staging the included actors, start Mortal Works directly. The app includes a local Python runtime. No separate Python installation is required.
+You can [rig a character and export a take online](https://cognitojay.github.io/Mortal-Works-Studio/#lab). Tracking people in images and video runs in the [Windows editor](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest).
+
+For character editing, body and face fitting, GLB export and staging the included actors, start the Windows editor directly. The app includes a local Python runtime. No separate Python installation is required.
 
 For video or image tracking, close the app and run **Setup Motion.cmd** in the extracted folder. Choose one option and allow the download to finish.
 

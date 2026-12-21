@@ -1,6 +1,6 @@
-# Mortal Works Studio · Lookbook
+# Mortal Works Studio · Windows lookbook
 
-[Download the Windows preview](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest) · [Back to the project](../README.md)
+[Explore all 14 images interactively](https://cognitojay.github.io/Mortal-Works-Studio/#tour) · [Try the riggers online](https://cognitojay.github.io/Mortal-Works-Studio/#lab) · [Windows release](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest) · [Back to the project](../README.md)
 
 ## 01 · Place the expression
 

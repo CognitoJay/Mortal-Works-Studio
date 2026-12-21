@@ -1,8 +1,10 @@
-# Inside Mortal Works Studio
+# Inside the Windows riggers
 
 I wanted to know how much of a performance I could recover from a neutral mesh while leaving an animator in control. These are the body and face fitters from the Windows preview, with a small command-line entry point and selected Godot code.
 
-**[Body fitter](Engine/bind04.py#L483) · [Face fitter](Engine/portrait04.py#L230) · [Combined pipeline](Engine/rig.py#L136) · [Return to the demo](../README.md)**
+Start with the [live rig lab](https://cognitojay.github.io/Mortal-Works-Studio/#lab) to pose and export a character in your browser. I wrote a [smaller JavaScript fitter](../Preview/README.md) for that workflow. The Python and Godot examples below come from the Windows editor.
+
+**[Body fitter](Engine/bind04.py#L483) · [Face fitter](Engine/portrait04.py#L230) · [Combined pipeline](Engine/rig.py#L136) · [Watch the editor in action](https://cognitojay.github.io/Mortal-Works-Studio/#film)**
 
 ## How the fit works
 
@@ -31,7 +33,7 @@ Check `fit.json` for warnings and the output filename. Inspect the deformations 
 
 ### Reproducing the demo
 
-I ran all three modes on the same unrigged Elara mesh used in the film. Body fitting produced 61 joints and 18 clips. Face fitting produced 14 controls. The combined GLB had 36 clips and matched the editor export byte for byte. I verified the export in Blender. Those counts describe this character, and will vary with the input.
+I ran all three modes on the same unrigged Elara mesh used in the film. Body fitting produced 61 joints and 18 clips. Face fitting produced 14 controls. The combined GLB had 36 clips and matched the editor export byte for byte. I verified the export in Blender. Those counts describe this character, and vary with the input.
 
 The Python modules are the ones shipped with version 0.8.0.1. The [creator skeleton](Project/mortal/rig.gd#L41), shaders and motion scripts are excerpts from the Godot project. The full editor, character resources and optional tracking tools are available through the [Windows release](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest).
 

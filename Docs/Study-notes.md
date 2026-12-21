@@ -1,10 +1,18 @@
-# Mortal Works · Study notes
+# Mortal Works Studio · Study notes
 
 **Created and developed by Jeremy Robb (CognitoJay).**
 
 I wanted to be able to take a model I liked, give it a face I could animate, and put it on a stage. I also wanted to get halfway through a scene, decide the smile was wrong and fix it without starting over. That last part shaped a lot of the decisions I made in Mortal Works.
 
-[Face](#facial-rigging) · [Body](#body-and-hands) · [Editor](#character-editor) · [Wardrobe](#anime-and-clothing) · [Motion](#movement-from-reference) · [Studio](#stage-and-sound) · [Export](#export-and-verification) · [Credits](../CREDITS.md)
+[Try the riggers](https://cognitojay.github.io/Mortal-Works-Studio/#lab) · [Browser](#rigging-in-the-browser) · [Face](#facial-rigging) · [Body](#body-and-hands) · [Editor](#character-editor) · [Wardrobe](#anime-and-clothing) · [Motion](#movement-from-reference) · [Studio](#stage-and-sound) · [Export](#export-and-verification) · [Credits](../CREDITS.md)
+
+## Rigging in the browser
+
+I wanted someone to be able to open a link, move an elbow guide and see what it does to a hand. I wrote a [browser fitter](../Preview/fit.mjs) that starts from a neutral mesh and builds a skeleton and expression controls on the device. I used [three.js r180](https://github.com/mrdoob/three.js/tree/r180) to display the mesh and read and write GLB.
+
+An early test passed the file checks and still stretched Elara’s fingers when she lifted her arms. The influence of the forearm ended too close to the wrist. As the distance grew, the fingertips picked up weight from the pelvis. I extended the fitting region past the wrist and measured how far the mesh edges stretched during a reach. I also checked the animation in Blender. That experience changed what I look for when I test a rig.
+
+The [Windows fitters](../Source/README.md) go further. They estimate anatomical landmarks, fit individual fingers and build a wider range of expressions. I use the same two characters to compare the results.
 
 ## Facial rigging
 
