@@ -54,6 +54,8 @@ For movement from reference, [set up local tracking](Docs/Motion-tools.md), orde
 
 ## Inside the riggers
 
+I wrote the desktop fitters in [Python](Source/Engine/rig.py) and the animation tools in [GDScript](Source/Project/director/motion_transfer.gd). [GDShader](Source/Project/visage/portrait.gdshader) draws the facial overlay. The browser fitter runs in [JavaScript](Preview/fit.mjs), with [HTML](index.html) and [CSS](Preview/studio.css) for the controls.
+
 | Explore | Follow the implementation |
 | --- | --- |
 | [Browser lab](Preview/README.md) | [Landmarks, joint weights and expression fields](Preview/fit.mjs) · [Viewport, playback and GLB export](Preview/lab.mjs) |

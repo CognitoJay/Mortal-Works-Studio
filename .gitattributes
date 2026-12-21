@@ -1,6 +1,13 @@
-# The bundled Three.js build is third-party. The fitters and editor excerpts are project source.
-Preview/vendor/** linguist-vendored
-Source/**/*.py linguist-detectable
-Source/**/*.gd linguist-detectable
-Source/**/*.gdshader* linguist-detectable
-Preview/*.mjs linguist-detectable
+# Desktop fitters, editor scripts and shader includes
+Source/**/*.py                 linguist-language=Python   linguist-detectable
+Source/Project/**/*.gd         linguist-language=GDScript linguist-detectable
+Source/Project/**/*.gdshader   linguist-language=GDShader linguist-detectable
+Source/Project/**/*.gdshaderinc linguist-language=GDShader linguist-detectable
+
+# Browser lab and lookbook
+Preview/*.mjs                  linguist-language=JavaScript linguist-detectable
+Preview/*.css                  linguist-language=CSS        linguist-detectable
+/*.html                        linguist-language=HTML       linguist-detectable
+
+# Bundled third-party libraries have their own notices.
+Preview/vendor/**              linguist-vendored
