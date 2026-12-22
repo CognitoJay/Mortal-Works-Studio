@@ -89,7 +89,7 @@ setting(0);
 let started=false;
 async function load(){
   if(started)return;started=true;
-  try{(await import('./lab.mjs?v=4')).init()}
+  try{(await import('./lab.mjs?v=5')).init()}
   catch(err){
     $('loading').hidden=true;$('stats').textContent='3D view unavailable.';
     $('notice').textContent='Enable WebGL 2 in a recent browser and reload. You can still watch the film and explore the lookbook.';

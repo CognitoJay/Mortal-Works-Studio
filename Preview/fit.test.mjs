@@ -80,3 +80,39 @@ for(const actor of ['elara','cael'])test(actor+' starts neutral and supports all
     fit.objects.forEach(o=>o.geometry.dispose());fit.sk?.rig.dispose();
   }
 });
+import {catalog,take as selectMotion} from './motion.mjs';
+
+const bytes=readFileSync(new URL('./motions.bin',import.meta.url));
+const buffer=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+const bank=catalog(buffer);
+test('motion integrity and categories',()=>{
+  assert.throws(()=>catalog(buffer.slice(0,-3)));
+  assert.deepEqual(Object.fromEntries(Object.entries(Object.groupBy(bank,e=>e.group)).map(([k,v])=>[k,v.length])),
+    {Locomotion:20,'In place':17,Traversal:12,Fantasy:27,Everyday:27,Acting:19,Cinematic:15});
+});
+
+for(const actor of ['elara','cael'])test(actor+' plays and resets all original and in-place motions',async()=>{
+  const model=await load(actor),fit=build(model,guides(model,actor));
+  for(const e of bank){
+    const take=selectMotion(fit,e),{bones,index,points}=fit.sk;
+    assert.equal(take.clip.tracks.length,22);
+    assert.ok(take.clip.validate());
+    let travel=0,move=0;
+    const wrist=new T.Vector3(),v=new T.Vector3();
+    for(let i=0;i<e.frames;i++){
+      take.sample(i/30);
+      const p=bones[0].position;
+      travel=Math.max(travel,Math.hypot(p.x-points[0].x,p.z-points[0].z));
+      for(const b of bones)assert.ok(Math.abs(b.quaternion.length()-1)<1e-5);
+      v.setFromMatrixPosition(bones[index.HandR].matrixWorld);
+      if(!i)wrist.copy(v);
+      move=Math.max(move,v.distanceTo(wrist));
+    }
+    assert.ok(move>.001,e.name);
+    if(e.name.endsWith('_InPlace'))assert.ok(travel<1e-6);
+    if(e.name==='Patrol_Walk')assert.ok(travel>5);
+    take.reset();
+    assert.ok(bones[0].position.equals(points[0]));
+    assert.ok(bones.every(b=>b.quaternion.w===1));
+  }
+});

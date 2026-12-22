@@ -40,7 +40,7 @@ export function stage(renderer,scene,draw,prepare){
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;last=0;if(visible)draw();
   }).observe(box);
-  function render(now,setPose){
+  function render(now,setPose,duration){
     const w=box.clientWidth,h=box.clientHeight;
     if(!w||!h)return;
     const ratio=Math.min(devicePixelRatio||1,2);
@@ -57,7 +57,7 @@ export function stage(renderer,scene,draw,prepare){
       if(last)elapsed+=(now-last)*.001*Number(speed.value);
       last=now;draw();
     }
-    setPose(elapsed%2.6);renderer.render(scene,camera);
+    setPose(elapsed%duration);renderer.render(scene,camera);
     ctx.save();ctx.translate(w*at,h*ground);ctx.scale(h*size*.27,h*size*.045);
     const shadow=ctx.createRadialGradient(0,0,0,0,0,1);
     shadow.addColorStop(0,'rgba(3,6,16,.66)');shadow.addColorStop(1,'rgba(3,6,16,0)');

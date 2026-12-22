@@ -219,3 +219,10 @@ dialog::backdrop{background:#020611e8;backdrop-filter:blur(5px)}
 #perform{min-width:169px}
 @media(max-width:870px){.stageTools{gap:12px}.stageTools label{min-width:145px}}
 @media(max-width:690px){.stageTools label{min-width:42%;flex-direction:column;align-items:flex-start;gap:4px}.stageTools .button{min-width:100%}.stageTools label:last-of-type{flex-direction:row;align-items:center;gap:8px}.setshot:has(canvas:not([hidden])) .eyebrow{display:none}}
+#repertoire{display:grid;gap:8px;padding:12px 0;border-block:1px solid var(--line)}
+#repertoire label{font-weight:600}
+#bankCount{float:right;font-weight:400;color:var(--sky)}
+#repertoire select{width:100%;min-width:0;background:#0c1a34;border:1px solid #39547c;border-radius:6px;color:var(--ice);font:inherit;padding:8px}
+#scrub{width:100%;accent-color:var(--sky)}
+#timecode{font:13px Consolas,monospace;color:var(--sky);text-align:right}
+#timecode:empty{display:none}

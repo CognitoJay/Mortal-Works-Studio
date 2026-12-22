@@ -1,5 +1,6 @@
 import * as T from './vendor/three.mjs';
-import {stage} from './stage.mjs';
+import {stage} from './stage.mjs?v=5';
+import {catalog,take} from './motion.mjs';
 import {checkGLB,unpack,guides,build,pose,rest,clips,bodyNames,faceNames,H} from './fit.mjs?v=2';
 
 const $=id=>document.getElementById(id);
@@ -55,12 +56,69 @@ export function init(){
   let model,fit,g,actor,mode='both',view='face',framing='face',w=0,h=0,ratio=1;
   let ready=false,busy=false,pending=false,playing=false,begin=0,onScreen=true;
   let values={...rest},handles=[],drag=null;
+  let library=[],current=null,cursor=0,loading=false;
+  const shelf=$('shelf'),pick=$('performance'),scrub=$('scrub');
+  function updateTime(t){
+    cursor=t;
+    if(!current)return;
+    scrub.value=Math.round(t*30);
+    $('timecode').textContent=t.toFixed(2)+' / '+current.clip.duration.toFixed(2)+' s';
+  }
+  async function loadLibrary(){
+    if(loading||library.length)return;
+    loading=true;
+    try{
+      const res=await fetch(new URL('./motions.bin',import.meta.url));
+      if(!res.ok)throw Error('Missing motion bank');
+      library=catalog(await res.arrayBuffer());
+      shelf.replaceChildren(new Option('Custom pose',''));
+      for(const group of new Set(library.map(e=>e.group))){
+        shelf.add(new Option(group+'  ('+library.filter(e=>e.group===group).length+')',group));
+      }
+      $('bankCount').textContent=library.length+' clips';
+    }catch{
+      shelf.replaceChildren(new Option('Motions unavailable',''));
+      hint('Build the rig again to retry. Pose controls remain available.');
+    }finally{loading=false;refresh()}
+  }
+  function clearMotion(){
+    current?.reset();current=null;cursor=0;
+    $('allMotions').checked=false;shelf.selectedIndex=0;pick.hidden=true;scrub.hidden=true;
+    $('timecode').textContent='';$('sliders').hidden=false;
+    if(fit)fit.group.position.set(0,0,0);
+    $('play').textContent='Test motion';
+  }
+  function showTake(t){
+    current.sample(t);
+    // Keep the actor in frame while leaving the clip's root path untouched.
+    const p=fit.sk.bones[0].position,origin=fit.sk.points[0];
+    fit.group.position.set(origin.x-p.x,0,origin.z-p.z);
+    fit.group.updateMatrixWorld(true);
+  }
+  function choose(){
+    stop();preview.hide();current?.reset();fit.group.position.set(0,0,0);
+    values={...rest};pose(fit,values);controls();
+    current=take(fit,library.find(e=>e.name===pick.value));
+    scrub.max=Math.round(current.clip.duration*30);
+    pick.hidden=false;scrub.hidden=false;$('sliders').hidden=true;
+    $('displayGuides').checked=false;setView('body');
+    hint('Drag to scrub or play the clip. Export keeps this motion.');
+    status(shelf.value==='In place'?'Horizontal travel removed.':'The camera follows the hips. Export preserves travel.');
+    updateTime(0);showTake(0);$('play').textContent='Play clip';draw();
+  }
+  shelf.onchange=()=>{
+    if(!shelf.value){$('reset').click();return}
+    pick.replaceChildren(...library.filter(e=>e.group===shelf.value).map(e=>new Option(e.name.replace(/_InPlace$/,'').replaceAll('_',' '),e.name)));
+    choose();
+  };
+  pick.onchange=choose;
+  scrub.oninput=()=>{stop();updateTime(scrub.valueAsNumber/30);showTake(cursor);draw()};
   const preview=stage(renderer,scene,draw,async()=>{
     if(busy||!model)return false;
     if(!ready)await $('solve').onclick();
     if(!ready)return false;
     stop();
-    if(!Object.values(values).some(Boolean)){
+    if(!current&&!Object.values(values).some(Boolean)){
       values=demonstration();$('displayGuides').checked=false;controls();refresh();
     }
     return true;
@@ -76,6 +134,9 @@ export function init(){
   function refresh(){
     for(const b of document.querySelectorAll('#labFrame button,#labFrame input'))b.disabled=busy;
     for(const b of document.querySelectorAll('#sliders input,#play,#reset,#export'))b.disabled=busy||!ready;
+    $('repertoire').hidden=!ready||!fit?.sk;
+    $('allRow').hidden=!library.length;
+    shelf.disabled=busy||!ready||!library.length;pick.disabled=busy||!ready;
     $('solve').disabled=busy||!model;$('resetGuides').disabled=busy||!model;
     for(const b of document.querySelectorAll('#zoom button'))b.disabled=busy||b.dataset.view==='face'&&!face()||b.dataset.view==='body'&&!body();
     $('displayGuides').disabled=busy||view==='free';
@@ -122,13 +183,24 @@ export function init(){
       pending=false;
       if(!fit||busy)return;
       const sample=t=>{
+        if(current){showTake(t);return}
         const a=.5-.5*Math.cos(Math.PI*clamp(t<1.7?t/.8:(2.6-t)/.9,0,1));
         const v={};for(const k in values)v[k]=values[k]*a;
         pose(fit,v);
       };
-      if(preview.active&&ready){preview.render(now,sample);pose(fit,values)}
+      if(preview.active&&ready){
+        preview.render(now,sample,current?.clip.duration||2.6);
+        if(current)showTake(cursor);else pose(fit,values);
+      }
       if(!onScreen)return;
-      if(playing){sample((now-begin)*.001%2.6);draw()}
+      if(playing){
+        const t=Math.max(0,(now-begin)*.001);
+        if(current){
+          updateTime(Math.min(current.clip.duration,t));sample(cursor);
+          if(t>=current.clip.duration){playing=false;$('play').textContent='Replay'}
+        }else sample(t%2.6);
+        if(playing)draw();
+      }
       renderer.render(scene,cam);drawGuides();
     });
   }
@@ -179,6 +251,7 @@ export function init(){
 
   function stop(){
     playing=false;$('play').textContent='▶ Test motion';
+    if(current){$('play').textContent='Play clip';showTake(cursor);draw();return}
     if(ready)pose(fit,values);
     draw();
   }
@@ -201,7 +274,7 @@ export function init(){
     }
   }
   function edit(reset=false){
-    stop();preview.hide();values={...rest};ready=false;
+    stop();preview.hide();clearMotion();values={...rest};ready=false;
     if(!model)return;
     if(reset)g=guides(model,actor);
     if(fit?.sk||fit?.targets.length||reset)replace(build(model,g,{face:false,body:false}));
@@ -242,7 +315,7 @@ export function init(){
   canvas.onlostpointercapture=()=>{drag=null;refresh()};
   $('resetGuides').onclick=()=>edit(true);
   $('displayGuides').onchange=()=>{
-    if(guided()&&ready){stop();values={...rest};pose(fit,values);controls();hint('Move a guide to refit, or adjust a control to pose.')}
+    if(guided()&&ready){stop();clearMotion();preview.hide();values={...rest};pose(fit,values);controls();hint('Move a guide to refit, or adjust a control to pose.')}
     refresh();
   };
   $('ink').onchange=()=>{ink.value=Number($('ink').checked);draw()};
@@ -303,10 +376,10 @@ export function init(){
     return [fit.sk&&fit.sk.bones.length+' joints',fit.targets.length&&'4 expressions'].filter(Boolean).join(' + ');
   }
   $('solve').onclick=async()=>{
-    stop();wait('Fitting '+(mode==='both'?'body and face':mode)+'…');await paint();
+    stop();clearMotion();preview.hide();wait('Fitting '+(mode==='both'?'body and face':mode)+'…');await paint();
     try{
       const next=build(model,g,{body:body(),face:face()});
-      replace(next);ready=true;values=demonstration();$('displayGuides').checked=false;
+      replace(next);ready=true;if(fit.sk)loadLibrary();values=demonstration();$('displayGuides').checked=false;
       controls();pose(fit,values);
       hint(describe()+'. Try a slider or play the take.');
       status('Rig ready. Use Orbit to inspect the result from another angle.');
@@ -315,11 +388,15 @@ export function init(){
   };
   $('play').onclick=()=>{
     if(playing){stop();return}
+    if(current){
+      if(cursor>=current.clip.duration)updateTime(0);
+      begin=performance.now()-cursor*1000;playing=true;$('play').textContent='Pause';draw();return;
+    }
     if(!Object.values(values).some(Boolean)){values=demonstration();controls()}
     $('displayGuides').checked=false;refresh();
     begin=performance.now();playing=true;$('play').textContent='Ⅱ Stop';draw();
   };
-  $('reset').onclick=()=>{stop();preview.hide();values={...rest};pose(fit,values);controls();hint('At rest. Set a pose to include an animation.');draw()};
+  $('reset').onclick=()=>{stop();preview.hide();clearMotion();values={...rest};pose(fit,values);controls();hint('At rest. Set a pose to include an animation.');draw()};
   $('cancelFile').onclick=()=>$('delivery').close();
   $('delivery').onclose=()=>{
     const url=$('saveFile').href;
@@ -329,7 +406,10 @@ export function init(){
   $('export').onclick=async()=>{
     stop();wait('Writing GLB…');await paint();
     try{
-      const animations=clips(fit,values);
+      const all=!!fit.sk&&library.length===137&&$('allMotions').checked;
+      if(current){current.reset();fit.group.position.set(0,0,0);fit.group.updateMatrixWorld(true)}
+      if(all)pose(fit,rest);
+      const animations=all?library.map(e=>take(fit,e).clip):current?[current.clip]:clips(fit,values);
       const data=await new T.GLTFExporter().parseAsync(fit.group,{binary:true,animations,trs:true,maxTextureSize:2048});
       // Check the serialized file before offering it for download.
       const header=new DataView(data);
@@ -338,16 +418,16 @@ export function init(){
       const morphs=Math.max(...doc.meshes.map(m=>m.primitives[0].targets?.length||0));
       if(header.getUint32(8,true)!==data.byteLength||joints!==(body()?21:0)||morphs!==(face()?4:0)||
         (doc.animations?.length||0)!==animations.length)throw Error('Export check failed. Rebuild the rig and try again.');
-      const summary=describe()+(animations.length?' · 2.6 s take':' · neutral pose')+' · '+(data.byteLength/1048576).toFixed(1)+' MB';
+      const summary=describe()+(all?' / 137 clips':current?' / '+current.clip.name+' / '+current.clip.duration.toFixed(2)+' s':animations.length?' · 2.6 s take':' · neutral pose')+' · '+(data.byteLength/1048576).toFixed(1)+' MB';
       const a=$('saveFile'),name=$('filename');
       a.href=URL.createObjectURL(new Blob([data],{type:'model/gltf-binary'}));
-      name.value='Mortal-Works-'+(examples[actor]||'Character');
+      name.value='Mortal-Works-'+(examples[actor]||'Character')+(all?'-Library':current?'-'+current.clip.name:'');
       name.oninput=()=>{a.download=(name.value.trim().replace(/[<>:"/\\|?*]/g,'-').replace(/\.glb$/i,'')||'Character')+'.glb'};
       name.oninput();
       $('contents').textContent=summary;
       $('delivery').showModal();status('GLB checked · '+summary);
     }catch(e){status('Could not export this rig. '+String(e.message).slice(0,135))}
-    finally{pose(fit,values);wait('')}
+    finally{if(current)showTake(cursor);else pose(fit,values);wait('')}
   };
   frame();controls();load('elara');
 }
