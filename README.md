@@ -12,6 +12,10 @@ I built Mortal Works so I could start with a static character, give her a perfor
 
 **Try it in your browser.** Fit a skeleton, shape an expression, preview a scene and save an animated GLB. Start with Elara or Cael, or open a model from your computer. No download or account is needed to get started. Your model stays on your device.
 
+### Motion library
+
+Build a **Body** or **Both** rig in the [browser lab](https://cognitojay.github.io/Mortal-Works-Studio/#lab). Pick a category, select a clip, and scrub or play it. Export one motion or check **Export all 137 clips** to take the whole library into a game or Blender. The preview follows the hips. Choose **In place** to remove horizontal travel in the exported clip. [How the library works](Preview/Motions.md)
+
 ### Your first take
 
 1. **[Open the rig lab](https://cognitojay.github.io/Mortal-Works-Studio/#lab)** and choose **Both**, **Face** or **Body**. Switch between the two front views to check the blue guides. Drag a guide to correct the fit on both sides.

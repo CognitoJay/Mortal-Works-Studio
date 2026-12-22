@@ -11,8 +11,8 @@
 <meta property="og:image:alt" content="Elara with Mortal Works facial rigging guides">
 <meta property="og:description" content="Fit a character, mix a pose and export an animated GLB in your browser. An independent project by Jeremy Robb.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="Preview/assets/prism.svg"><link rel="stylesheet" href="Preview/studio.css?v=4">
-<script type="module" src="Preview/show.mjs?v=4"></script>
+<link rel="icon" href="Preview/assets/prism.svg"><link rel="stylesheet" href="Preview/studio.css?v=5">
+<script type="module" src="Preview/show.mjs?v=5"></script>
 </head>
 <body>
 <header><div class="wrap top"><a class="logo" href="#home"><img src="Preview/assets/prism.svg" alt="">Mortal Works<span>Studio</span></a>
@@ -52,11 +52,18 @@
 </div>
 <aside class="right"><div class="cap" id="controltitle">Performance</div>
 <div id="notice" aria-live="polite">Build a rig to unlock the controls.</div>
+<div id="repertoire" hidden>
+<label for="shelf">Motion library <small id="bankCount">30 fps</small></label>
+<select id="shelf" aria-label="Motion category" disabled><option>Loading motions…</option></select>
+<select id="performance" aria-label="Motion clip" hidden></select>
+<input id="scrub" type="range" aria-label="Motion frame" min="0" step="1" value="0" hidden>
+<output id="timecode" for="scrub"></output>
+<label id="allRow"><input id="allMotions" type="checkbox"> Export all 137 clips</label></div>
 <div id="sliders"></div><div class="actions small"><button class="outline" id="play" disabled>▶ Test motion</button><button class="outline" id="reset" disabled>Reset</button></div>
 <button class="button main wide" id="export" disabled>Export GLB <span>↓</span></button></aside>
 </div>
 <div class="labnote"><span id="status" role="status">Models load when this section comes into view.</span><a href="#stage">Try this take on a set ↓</a></div>
-<p class="fine">The web fitter creates up to 21 joints and four expressions. Export a pose to include a 2.6-second take. Reset to export the neutral rig. Anime ink changes the viewport only. For detailed finger weights, eyelids, video tracking and scene editing, use the Windows edition.</p>
+<p class="fine">The web fitter creates up to 21 joints and four expressions. Choose a body motion to export the selected clip, or use the sliders to build a 2.6-second take. Reset to export the neutral rig. Anime ink changes the viewport only. For detailed finger weights, eyelids, video tracking and scene editing, use the Windows edition.</p>
 </section>
 <section id="tour"><div class="sectionhead"><div><div class="eyebrow">02 &nbsp;/&nbsp; Windows lookbook</div><h2>Inside the editor.</h2></div><p>Explore 14 captures from the Windows preview. Follow a character through modeling, hand fitting, facial animation and export.</p></div>
 <div class="tour" tabindex="0" aria-label="Windows lookbook. Use left and right arrows to browse.">
