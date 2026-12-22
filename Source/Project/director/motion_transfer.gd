@@ -95,7 +95,7 @@ static func options(a,b):
   if name in a.bank.table:
    if a.mapping.is_empty() or b.mapping.is_empty():continue
    var info=a.bank.table[name]
-   if info.get("paired",false):continue
+   if info.get("paired",false) or info.get("library",false):continue
    var fingers=a.mapping.digits and b.mapping.digits
    result.append({"clip":name,"seconds":a.clips[name],"count":mini(int(info.tracks),b.mapping.names.size()+1),"fingers":fingers})
    continue
