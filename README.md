@@ -6,7 +6,7 @@
 
 https://github.com/user-attachments/assets/f3eccbc9-cd6a-4585-935d-082e3a6e042e
 
-**One voice, five faces** · 8.8 seconds with sound · [Open the MP4](https://cognitojay.github.io/Mortal-Works-Studio/Review/R13/compare.mp4) · [Read the face rigging case study](Docs/Face-rigging.md)
+**One voice, five faces** · Unmute the player to hear the 8.8-second line. [Open the MP4](https://cognitojay.github.io/Mortal-Works-Studio/Review/R13/compare.mp4) · [Read the face rigging case study](Docs/Face-rigging.md)
 
 A whisper turns into a shout. Cael raises his brows, the fox opens a long muzzle and the robot lights a row of 25 segments behind its jaw. Each character speaks the same line through a rig built for its own geometry.
 
