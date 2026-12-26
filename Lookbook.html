@@ -1,32 +1,102 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mortal Works Studio · Windows lookbook and R12 tools</title>
-<meta name="description" content="Browse 14 captures from the original Windows editor and learn how to fit a body, check clothing and play a walk in Blender with the R12 tools.">
-<style>*{box-sizing:border-box}body{margin:0;color:#ecf6ff;background:radial-gradient(ellipse at 75% 0,#102860 0,transparent 56%),#030712;font:16px/1.5 'Segoe UI',sans-serif}main{max-width:1420px;margin:auto;padding:20px 4vw 32px}header,nav,footer,.details{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}header{margin:0 0 18px}header b{font:italic 900 clamp(22px,3vw,36px)/1 'Arial Black',sans-serif;letter-spacing:-.05em}small,#area{color:#60dcff;letter-spacing:.14em;text-transform:uppercase;font-weight:700}a{color:#8ac9fe;text-underline-offset:4px}button{background:#102044;color:#e1f5ff;border:1px solid #345e99;padding:10px 16px;border-radius:12px 3px;font:inherit;cursor:pointer}button:hover,button[aria-current=true],button:focus-visible{background:#163d82;border-color:#88efff;color:white}figure{margin:0;text-align:center;background:#030611;border:1px solid #274986;border-radius:18px 4px;overflow:hidden}#shot{display:block;width:100%;max-height:62vh;object-fit:contain;cursor:zoom-in}#shot:fullscreen{max-height:100vh;background:#02040a}h1{font-size:clamp(23px,2.8vw,37px);margin:0;letter-spacing:-.035em}p{color:#bed2ee;margin:4px 0 0;max-width:850px}.details{margin:18px 0}.rail{display:flex;gap:9px;overflow:auto;padding:3px 0 10px;scrollbar-color:#325488 transparent}.rail button{min-width:119px;padding:4px;text-align:left;font-size:12px}.rail img{display:block;width:109px;margin-bottom:4px}footer{color:#a2b4cd;border-top:1px solid #1c3151;margin-top:14px;padding-top:18px;font-size:14px}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortal Works Studio — The R13 lookbook</title>
+<meta name="description" content="Hear one line on five rigs. Explore 29 live captures of face, wardrobe, tracking and Studio.">
+<link rel="icon" href="Review/R13/mark.png">
+<style>
+@font-face{font-family:Sector;src:url(Review/R13/MWSector-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Sector;src:url(Review/R13/MWSector-Medium.ttf);font-weight:500;font-display:swap}
+*{box-sizing:border-box}html{color-scheme:dark;background:#09090b;color:#f2eee6;scroll-behavior:smooth}
+body{margin:0;font:16px/1.54 "Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 80% 30%,#25161355,transparent 56%)}
+a,button{color:inherit}a{text-decoration:none}button{appearance:none;cursor:pointer;background:transparent;border:none;padding:0;font:inherit}
+:focus-visible{outline:3px solid #ffae83;outline-offset:4px}
+header,main,footer{width:min(94%,1920px);margin:auto}header,footer,.actions,.controls,.title,.by,.switch{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:78px;border-bottom:1px solid #393337}.by,.switch button,.id,.title b,footer a,.view,.chip{font:500 14px/1.1 Sector,Arial,sans-serif;text-transform:uppercase;letter-spacing:.115em}
+.by{justify-content:flex-start;font-weight:700;letter-spacing:.08em;font-size:20px;gap:12px}.by img{height:54px;width:44px;object-fit:contain}
+.by span,.id,.title b{color:#ff5145}.switch{height:100%;gap:26px}.switch button{position:relative;height:100%;color:#b2acaa}
+.switch [aria-pressed=true]{color:#fff}.switch [aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;height:3px;background:#ff3726;left:0;right:0;box-shadow:0 0 20px #ff1f1377}
+.title{margin:25px 0 18px;align-items:flex-end}.title h1{font:700 clamp(30px,3vw,56px)/1 Sector,sans-serif;margin:0;letter-spacing:.01em;text-transform:uppercase}
+.title b{font-size:13px;color:#ada6a1}.edition{font:13px/1.3 Consolas,monospace;color:#aaa6a2;letter-spacing:.07em}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,22vw,395px);align-items:stretch;gap:clamp(27px,3vw,64px)}
+.plate{background:#060607;display:block;position:relative;overflow:hidden;box-shadow:0 12px 50px #0008;cursor:zoom-in;border:1px solid #484044;aspect-ratio:16/9;width:100%}
+.plate img{display:block;width:100%;height:100%;object-fit:contain}
+aside{display:flex;flex-direction:column;position:relative;align-items:flex-start;border-top:2px solid #524842;padding:24px 0 0}
+aside:before{content:"";height:2px;background:#ff392b;position:absolute;left:0;width:27%;top:-2px}
+.id{font-size:15px;letter-spacing:.13em}h2{font:700 clamp(36px,3.75vw,72px)/1.025 Sector,Arial,sans-serif;letter-spacing:-.015em;text-transform:uppercase;margin:clamp(18px,2vw,36px) 0 14px;text-wrap:balance}
+p{color:#c8c4c2;max-width:36ch;font-size:clamp(15px,1.16vw,20px);margin:0 0 22px;line-height:1.55;text-wrap:pretty}.view{color:#ff6759;display:inline-flex;gap:14px;border-bottom:1px solid #833a33;padding-bottom:6px;margin-bottom:20px}
+.controls{margin-top:auto;width:100%;padding-top:18px;border-top:1px solid #393336}.controls button,dialog button{height:46px;width:56px;border:1px solid #645755;font:26px Arial,sans-serif;background:linear-gradient(#29282a,#141316)}.controls button:hover,dialog button:hover{background:#fd4131;color:#080808}
+.actions{gap:7px}.count{font:500 21px Sector,Arial,sans-serif;letter-spacing:.05em}
+.strip{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:9px;margin:26px 0 32px}
+.strip button{border:1px solid #423a39;position:relative;background:#151316;transition:opacity .2s;opacity:.7}
+.strip button:is(:hover,[aria-current=true]){opacity:1}.strip [aria-current=true]{outline:2px solid #ff392d;outline-offset:2px}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+footer{border-top:1px solid #383135;padding:20px 0 30px;color:#9a9291;font-size:13px}footer a{color:#e7dfd7}a:hover,.view:hover{color:#ff7064}
+dialog{max-width:100vw;width:100vw;max-height:100dvh;height:100dvh;border:none;padding:0;background:#070708;overflow:auto}dialog::backdrop{background:black}
+dialog img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}dialog img.actual{width:auto;height:auto;max-width:none;cursor:zoom-out;margin:auto}
+dialog .actions{position:fixed;bottom:15px;right:16px;opacity:.55}dialog .actions:is(:hover,:focus-within){opacity:1}
+@media(min-width:1100px) and (min-aspect-ratio:17/10){header,main,footer{width:min(94%,1990px,calc(123vh + 22vw))}.title{margin:16px 0}.strip{margin:19px 0 25px}header{height:66px}}
+@media(max-width:990px){.feature{grid-template-columns:1fr;gap:19px}aside{display:grid;grid-template-columns:1fr auto;column-gap:20px;padding-top:12px}aside>p{max-width:65ch;grid-column:1/-1;margin-bottom:16px}.id{grid-column:1/-1}h2{grid-column:1/-1;margin:12px 0;font-size:32px}.controls{grid-column:2;align-self:center;border:none;padding:0;gap:20px}.view{align-self:center;margin:0;justify-self:start}.strip{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:650px){header{height:62px}.by{font-size:16px;gap:6px}.by span,.edition,.title b,.shortcut{display:none}.by img{height:42px;width:32px}.switch{gap:13px}.switch button{font-size:12px;letter-spacing:.04em}.title{margin:16px 0}.title h1{font-size:26px}.count{font-size:17px}.strip{grid-template-columns:repeat(4,1fr);margin:20px 0}.controls{gap:10px}.controls button{width:42px;height:40px}.view{font-size:13px}footer{flex-wrap:wrap}footer a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-#windows{margin:26px 0 30px;max-width:850px}
-#windows h2{font-size:clamp(22px,3vw,30px);margin:0 0 12px;letter-spacing:-.03em}
-#windows ul{padding-left:22px;color:#bed2ee}
-#windows li{margin-bottom:10px}
-#windows strong{color:#ecf6ff}
-nav a{padding-block:6px}
-:focus-visible{outline:3px solid #fbde75;outline-offset:2px}
-@media(max-width:600px){header nav{gap:4px 15px;justify-content:flex-start;font-size:14px}.details nav{width:100%}.details button{min-width:70px}}
-</style></head>
-<body><main><header><b>MORTAL WORKS</b><small>Windows R12 &nbsp; / &nbsp; Lookbook</small><nav><a href="#windows">R12 tools ↓</a><a href="https://cognitojay.github.io/Mortal-Works-Studio/#lab">Browser rig lab ↗</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/CREDITS.md">Credits</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Docs/Study-notes.md">Study notes</a></nav></header>
-<figure><img id="shot" src="Review/Public/01-face-rig.jpg" alt="Mortal Works face rig" title="Click for full screen"></figure>
-<section class="details"><div aria-live="polite"><small id="area"></small><h1 id="title"></h1><p id="caption"></p></div><nav><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button></nav></section>
-<div class="rail" id="rail"></div>
-<section id="windows" aria-labelledby="toolsTitle">
-<h2 id="toolsTitle">Try automatic rigging in Windows R12</h2>
-<p>These 14 images show the earlier editor. The new fitting tools run from the Windows folder. Drop a neutral model onto <strong>Fit Body and Clothes.cmd</strong> to get a skinned GLB and, with Blender installed, an editable scene.</p>
-<ul>
-<li>For <strong>humans</strong>, label separate garments by type. Drop the fitted Body.glb onto <strong>Test Walk.cmd</strong> to check straps and hems during a five-second walk.</li>
-<li>Keep skin.npz beside Body.glb and use <strong>Motion Library.cmd</strong> to test 137 clips on a fitted human. The optional <strong>Setup CMU.cmd</strong> adds 20 recordings.</li>
-<li>For <strong>animals</strong>, start with a standing quadruped with four distinct feet. <strong>Monsters and robots</strong> need an upright stance with two arms and two legs. Use each rig’s own test actions. Clothing on animals is unverified.</li>
-</ul>
-<p>Check the shoulders at full reach and the knees in deep bends. Long skirts can clip. A skirt correction baked in Blender applies only to that take. <a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Docs/R12.md">Read the R12 fitting guide ↗</a></p>
-</section>
-<footer>Created and developed by Jeremy Robb (CognitoJay).<a href="https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest">Windows R12 release</a></footer></main>
-<script>const rows=[["Face rig", "Place the expression", "Review/Public/01-face-rig.jpg", "I use the geometric overlay to check the eyes and mouth. Dragging a guide changes the expression in the viewport."], ["Create", "Start with Elara", "Review/Public/02-create.jpg", "I can go back to the shape of the face after choosing hair, skin tone and makeup."], ["Create", "Switch to Cael", "Review/Public/03-create.jpg", "I check the shoulder width, stance and leg length together before fitting the skeleton."], ["Wardrobe", "Fit the black singlet", "Review/Public/04-wardrobe.jpg", "I fitted the armholes with the arms out, then checked the trim again with the arms down."], ["Wardrobe", "Compare finishes", "Review/Public/05-wardrobe.jpg", "The body, binding and print can take different colors. I can change the surface finish separately."], ["Wardrobe", "Preview ink shading", "Review/Public/06-wardrobe.jpg", "This optional screen effect gives both presets stronger outlines and bands of color. GLB retains the regular materials."], ["Body rig", "Inspect the skeleton", "Review/Public/07-body-rig.jpg", "I start with an upright GLB and check the fitted shoulders, hips, elbows and knees."], ["Body rig", "Check individual fingers", "Review/Public/08-body-rig.jpg", "Small errors at the knuckles show up when the fingers close. The hand guides let me correct the fit."], ["Face rig", "Test a smile", "Review/Public/09-face-rig.jpg", "I combine the smile with a raised brow, then check the eyelids and jaw before saving the pose."], ["Motion", "Watch the hand close", "Review/Public/10-motion.jpg", "The grip test makes it easy to spot fingers that move together or slide out of place."], ["Motion", "Scrub a reach", "Review/Public/11-motion.jpg", "I can stop at the top of a reach to check the shoulder and the bend in the elbow."], ["Studio", "Block a scene in Crownfall", "Review/Public/12-studio.jpg", "The imported character carries the selected action onto the terrace. I can change the camera and timing without fitting the rig again."], ["Studio", "Move to Beacon Point", "Review/Public/13-studio.jpg", "The same actor and action on a coastal set. A change of light and framing gives the movement a different context."], ["Export", "Keep a rigged copy", "Review/Public/14-export.jpg", "I export the fitted character and its clips as GLB. A recorded scene is a separate output."]],el=s=>document.getElementById(s);let index=0;
-for(const [i,[area,name,path]] of rows.entries()){let btn=document.createElement('button'),t=document.createElement('img');t.src=path;t.alt='';btn.append(t,String(i+1).padStart(2,'0')+'   '+area);btn.title=name;btn.onclick=()=>show(i);el('rail').append(btn)}
-function show(i){index=(i+rows.length)%rows.length;const [section,name,path,note]=rows[index];el('area').textContent=(index+1)+' / '+rows.length+'    ·    '+section;el('title').textContent=name;el('caption').textContent=note;el('shot').src=path;el('shot').alt=name;Array.from(el('rail').children).forEach((b,n)=>b.setAttribute('aria-current',n===index));const active=el('rail').children[index];el('rail').scrollLeft=active.offsetLeft-el('rail').offsetLeft-30}
-el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);el('shot').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('shot').requestFullscreen?.();document.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)};show(0)</script></body></html>
+video{width:100%;background:#111317;max-height:67vh;aspect-ratio:16/9;align-self:center}
+body.clips .strip{grid-template-columns:repeat(6,1fr)}body.clips .strip button{font:500 17px Sector,Arial,sans-serif;text-transform:uppercase;padding:16px 2px;color:white}
+body.more .strip{grid-template-columns:repeat(9,1fr)}
+#study{color:#ff6657}#dialogue-note{display:none}body.clips #dialogue-note{display:block;max-width:none;margin:0 0 20px;font-size:15px}
+@media(max-width:1020px){body.more .strip{grid-template-columns:repeat(3,1fr)}.switch{gap:14px}header .edition{display:none}}
+@media(max-width:760px){header{height:auto;min-height:88px;flex-direction:column;gap:0;padding-top:6px}.switch{height:40px;gap:12px}body.clips .strip{grid-template-columns:repeat(3,1fr)}body.clips .strip button{font-size:14px}}
+[hidden]{display:none!important}#player{object-fit:contain;aspect-ratio:2/1}#player.solo{aspect-ratio:1/1;max-height:65vh}#player::cue{font-size:.8em}</style></head><body>
+<header><a class="by" href="https://cognitojay.github.io/Mortal-Works-Studio/"><img src="Review/R13/mark.png" alt="">Mortal Works <span>Studio</span></a>
+<div class="switch"><button id="work" aria-pressed="true">Studio</button><button id="movies" aria-pressed="false">Speech</button><button id="faces" aria-pressed="false">Faces</button><button id="motion" aria-pressed="false">Motion</button></div><div class="edition">WINDOWS &nbsp; / &nbsp; R13</div></header>
+<main><div class="title"><h1>Blacksite <span style="color:#ff4637">/</span> Lookbook</h1><b id="medium">In the editor</b></div>
+<div class="feature"><button class="plate" id="expand" aria-label="See the full image"><img id="photo" src="Review/R13/smile.png" alt="Cael in Face Rig"></button>
+<video controls playsinline hidden preload="none" id="player" aria-label="Spoken performance"><track kind="captions" src="Review/R13/voice.vtt" srclang="en" label="English"></video>
+<aside aria-live="polite"><div class="id" id="number"></div><h2 id="heading"></h2><p id="description"></p>
+<button class="view" id="inspect">Full size ↗</button>
+<div class="controls"><span class="count" id="count"></span><div class="actions"><button id="back" aria-label="Previous image">←</button><button id="forward" aria-label="Next image">→</button></div></div></aside></div>
+<nav id="strip" class="strip" aria-label="Images"></nav><p id="dialogue-note">“Wait. Did you hear that? Whoa! Back up! Back up! Wow. I think he likes me.” &nbsp; One synthesized voice, timed speech shapes and the Dramatic delivery setting. Each actor was rendered separately in Studio.</p></main>
+<footer><div>Jeremy Robb &nbsp; / &nbsp; Mortal Works Studio</div><a id="study" href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Docs/Face-rigging.md">How the rigger finds a face ↗</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/releases/tag/v0.13.0">Windows release ↗</a></footer>
+<dialog id="light" aria-label="Image viewer"><img id="full" alt="Full view"><div class="actions"><button aria-label="Previous" id="left">←</button><button aria-label="Next" id="right">→</button><button id="close" aria-label="Close">×</button></div></dialog>
+<script>
+const shots=[["smile","Face Rig","The corner of a smile","Check the mouth against the cheek. A small smile makes it easier to spot pulls in the beard and upper lip."],["controls","Performance","One side at a time","Open the detailed controls to shape a brow, narrow one eyelid or balance the mouth. Save a pose to revisit it later."],["voice","Dialogue","Inside a syllable","Select a sound under the waveform. Listen to its neighbours, adjust its edges, then save the edit as a new take."],["elara","Face Rig","Reading the face","Compare the bare surface with the landmarks on the opposite side. Watch the eyelid margin and the corners of the mouth."],["build","Rigging","One character, one fit","Start with the current creator or a model on disk. Add a separate garment when needed, then run Rig Entire Character."],["create","Create","The shape of Cael","The silhouette comes first. Set the shoulder width and waist together, then turn the character to check the profile."],["shoulder","Body Rig","The shoulder under load","Select the left shoulder and turn one axis at a time. Look along the collar and sleeve for creases as the arm rises."],["greeting","Motion","Catch the gesture","Scrub through a greeting. The hand at the top of the arc reveals how the wrist, elbow and shoulder share the work."],["playback","Motion","Voice in motion","Apply the take to Studio. Pause, seek and resume the clip to compare the body movement with the recorded line."],["studio","Studio","The night watch","Two actors share Moon Court. Select Elara in the cast and follow the markers on the camera track to see where the shot changes."],["camera","Studio","The second angle","Move to the camera track to frame the performers and check the cut. A wider shot shows how the gesture lands against the set."]];
+const faces=[["shutters","Robot","The shutter test","Both mechanical shutters cover the optics. The rig for this character exposes 60 detailed controls, including the voice display."],["aperture","Robot","Speech in light","Follow the cyan signal under the jaw. The fitter built a 25-segment aperture with 18 speech targets behind a sliding plate."],["tusks","Monster","A different silhouette","Horns, tusks and a wide jaw change the profile. The solver used symmetry and depth across the face to find a frontal mouth crease."],["jaw","Monster","A jaw that clears the tusks","Compare the open pose with the resting face. Check the gap under the upper teeth and the movement of the lower jaw."],["lids","Fox","Close both eyes","The eyes sit on either side of a narrow muzzle. A blink tests the sweep of both fitted lids over the curved eye surfaces."],["muzzle","Fox","Follow the muzzle","Side and oblique views reveal the lip line along the snout. Compare an open vowel with the closed consonants in the line."],["canine","Dog","The profile matters","The dog has painted eyes and a longer jaw. A continuous muzzle crease gives the mouth a moving edge, with the tongue behind it."],["guides","Fit review","A three-pixel correction","In this test the lip centre moved three pixels. Refitting made a new project and preserved the original. The guides are optional."],["delivery","Delivery","Frame the take","Choose square, wide or tall framing. This run saved 171 frames at 30 fps, with the recording in the MP4."]],motion=[["layer","Clothing","Attach the shirt","Supply an aligned top with the character. The 58,665 shirt vertices were bound to the existing 54-joint skeleton before the face pass."],["cloth","Clothing","Watch the armhole","In Greeting, the arm crosses the seam. Check that the top follows the shoulder and holds its shape as the elbow bends."],["cast","Direction","Four actors in Moon Court","The cast panel controls each actor independently. Four actors can share a shot, each with a separate track under the camera cuts."],["pair","Paired motion","Give two actors a scene","Choose video, partner dance or pictures. Review the two performers before assigning their motion to Cael and Elara."],["stills","From pictures","Set the order","Arrange stills in the order of the gesture. Check the detected pose before deciding how quickly one image should lead into the next."],["picture","From pictures","Three poses, one gesture","This fitted Cael plays a 100-frame take generated from three still images. The keys on the timeline hold the original poses."],["import","From video","Choose a clear start","Give the tracker a frame that shows the entire performer. Short clips with a steady view make the first pass easier to check."],["tracked","From video","Thirty-eight video poses","The single-actor test turned a short clip into 100 samples at 30 fps. Check the hands when the performers cross."],["set","Studio","Change the stage","Switch locations with the same cast and camera timeline. Check how the light on each actor changes."]],movies=[["compare","Five faces","One voice, five rigs","Follow Cael on the left. On the right, compare the monster and robot above the fox and dog. Play with sound, then pick an actor below to see the same moment up close."],["cael","Human","Cael hears a noise","Watch the forehead and eyes as the whisper becomes a shout. The lips meet on both B sounds in “Back up.”"],["fox","Animal","From ears to muzzle","A three-quarter view keeps both the muzzle and the jaw hinge in sight. Follow the glance and the release after each P."],["monster","Monster","Mind the tusks","The tongue and lower teeth move with the opening. Watch where the lip touches the tusks during the shout."],["robot","Robot","A signal behind the jaw","The shutters blink over the optics. Speech moves the lower plate and drives an illuminated row of 25 segments."],["cur","Animal","A longer jaw","Watch the chin tip and the side of the muzzle as the vowel opens. The textured eyes call for a different kind of lid."]];
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),src=k=>'Review/R13/'+k+'.png';
+let list=[],i=0;const viewer=$('light');
+function render(j,update=true){
+ i=(j+list.length)%list.length;
+ const [id,tab,title,desc]=list[i];
+ const movie=list===movies,vid=$('player');vid.pause();vid.classList.toggle('solo',id!=='compare');vid.hidden=!movie;$('expand').hidden=movie;
+ if(movie){vid.src='Review/R13/'+id+'.mp4';vid.preload='auto';vid.load()}
+ else{$('photo').src=src(id);$('photo').alt=title+' — '+desc;}
+ $('inspect').textContent=movie?'Play / pause':'Full size ↗';
+ $('number').textContent=pad(i+1)+'  /  '+tab;
+ $('count').textContent=pad(i+1)+' / '+pad(list.length);
+ $('heading').textContent=title;$('description').textContent=desc;
+ Array.from($('strip').children).forEach((b,n)=>b.setAttribute('aria-current',n===i?'true':'false'));
+ if(viewer.open)big();
+ if(update&&location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch{location.hash=id}}
+}
+function book(items,idx=0){
+ list=items;
+ document.body.classList.toggle('more',items===faces||items===motion);document.body.classList.toggle('clips',items===movies);
+ for(const [a,t] of [['faces',faces],['motion',motion],['movies',movies]])$(a).setAttribute('aria-pressed',String(items===t));
+ $('medium').textContent=items===movies?'Speech   /   Sound on':'Windows application   /   Live captures';
+ $('work').setAttribute('aria-pressed',String(items===shots));
+ $('strip').replaceChildren(...list.map(([id,tab,title],n)=>{
+ const button=document.createElement('button'),pic=new Image();pic.alt='';if(items!==movies)pic.src=src(id);button.title=title;button.setAttribute('aria-label',pad(n+1)+' '+title);
+ if(items===movies)button.textContent=id==='compare'?'All five':id==='cur'?'Dog':id;else button.append(pic);button.onclick=()=>render(n);return button}));
+ render(idx,false);
+}
+const groups={cover:shots,faces,motion,speech:movies};
+function route(){const k=location.hash.slice(1);const l=Object.hasOwn(groups,k)?groups[k]:null;const group=l||Object.values(groups).find(a=>a.some(x=>x[0]===k))||shots;book(group,Math.max(0,group.findIndex(x=>x[0]===k)))}
+for(const [btn,l] of [['movies',movies],['faces',faces],['motion',motion]])$(btn).onclick=()=>{book(l);history.replaceState(null,'','#'+l[0][0])};
+function big(){$('full').classList.remove('actual');$('full').src=src(list[i][0]);$('full').alt=list[i][2];viewer.scrollTo(0,0)}
+function toggle(){if(list===movies){const p=$('player');p.paused?p.play():p.pause();return}if(viewer.open){viewer.close();return}big();viewer.showModal()}
+$('work').onclick=()=>{book(shots);render(0)};
+$('full').onclick=()=>$('full').classList.toggle('actual');$('expand').onclick=$('inspect').onclick=$('close').onclick=toggle;
+$('back').onclick=$('left').onclick=()=>render(i-1);$('forward').onclick=$('right').onclick=()=>render(i+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO'||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();render(i+(e.key==='ArrowRight'?1:-1))}if(e.key.toLowerCase()==='f')toggle()});
+let start;addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});addEventListener('touchend',e=>{if(!start||list===movies||viewer.open&&$('full').classList.contains('actual'))return;let p=e.changedTouches[0],x=p.clientX-start.clientX,y=p.clientY-start.clientY;if(Math.abs(x)>60&&Math.abs(x)>1.65*Math.abs(y))render(i+(x<0?1:-1))},{passive:true});
+addEventListener('hashchange',route);route()
+</script></body></html>

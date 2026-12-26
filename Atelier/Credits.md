@@ -1,9 +1,7 @@
-# Mortal Works character assets
+# The creator wardrobe
 
-Created and developed by Jeremy Robb (CognitoJay).
+Jeremy Robb (CognitoJay) designed the public Mortal Works character parts, including the fitted singlet, black jeans and sneakers for Elara and Cael. Their original meshes came from [Tencent Hunyuan 3D](https://3d.hunyuan.tencent.com/). The printed design uses the Mortal Works mark and the Mortal Arc display face.
 
-I built the fitted singlet, black jeans and sneakers for Elara and Cael. I used Tencent Hunyuan 3D for their original meshes. The print uses the Mortal Works mark and my Mortal Arc display typeface.
+R13 carries the actor’s clothing into the face and dialogue workflow. Imported artwork keeps its own credits and terms. Part identifiers and source hashes are stored in exported character metadata.
 
-I designed the parts in this public catalogue for Mortal Works. My earlier work with Maravilla Labs’ Mazat helped me understand how to assemble a modular wardrobe. I kept that private catalogue and its third-party avatar assets out of this edition.
-
-The Windows editor stores the part identifiers and source hashes in the exported model’s metadata. A character made with imported artwork may have separate credits and usage terms.
+Earlier studies with Maravilla Labs’ Mazat informed the modular workflow. The private catalogue and its third-party avatars remain separate. [Full credits](../CREDITS.md) · [Fitting guide](../Docs/R12.md)

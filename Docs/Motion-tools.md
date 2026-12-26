@@ -1,22 +1,26 @@
-# Optional motion tools for Windows
+# Pictures and video to motion
 
-For a rig test without camera footage, use [Test Walk or Motion Library](R12.md). Both work offline with the included bank. **Setup CMU.cmd** adds 20 human recordings. **Setup Motion.cmd**, described below, installs optional tracking and movie tools.
+[Three stills](https://cognitojay.github.io/Mortal-Works-Studio/Lookbook.html#picture) · [A video take](https://cognitojay.github.io/Mortal-Works-Studio/Lookbook.html#tracked) · [Paired motion](https://cognitojay.github.io/Mortal-Works-Studio/Lookbook.html#pair) · [Four-actor Studio](https://cognitojay.github.io/Mortal-Works-Studio/Lookbook.html#cast)
 
-You can [rig a character and export a take online](https://cognitojay.github.io/Mortal-Works-Studio/#lab). Tracking people in images and video runs in the [Windows editor](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest).
+**Start with the performer.** A fitted human can play the included actions offline. To follow your own footage, close the Windows application and run **Setup Motion.cmd** from its extracted folder. Pick the smallest option that covers the shot.
 
-For character editing, body and face fitting, GLB export and staging the included actors, start the Windows editor directly. The app includes a local Python runtime. No separate Python installation is required.
-
-For video or image tracking, close the app and run **Setup Motion.cmd** in the extracted folder. Choose one option and allow the download to finish.
-
-| Option | Use |
+| Option | Inputs and tools |
 | --- | --- |
-| 1 | Pictures, movies and two-person motion |
-| 2 | Pictures and single-person video |
-| 3 | Single-person pictures |
-| 4 | Movie processing and MP4 export |
+| 1 | Pictures, video and paired performers |
+| 2 | Pictures and one-person video |
+| 3 | One-person pictures |
+| 4 | Movie decoding and MP4 export |
 
-Open **Motion** to add pictures in order or select a clip. For two performers, use **Studio → Pictures or video**, check the assignments and scrub the result before recording. Choose a steady, well-lit shot that shows both performers from head to toe. Closely crossed limbs, hidden feet and camera cuts can produce swaps or sliding. Use footage you have permission to process.
+## A single actor
 
-The installer shows the expected size. It downloads third-party tools from PyPI, Google, Hugging Face and the Gyan FFmpeg release. It checks SHA-256 digests before installing into Tracking. The [download manifest](../Tracking/Packages.json) lists the specific sources. Review the [distribution notes](Distribution.md) before use. The installer omits optional MediaPipe drawing imports so the tracker can run without a plotting toolkit. Your models, frames and tracking data stay on this computer.
+Open **Motion**. For pictures, order the stills from the first pose to the last. Review each detected skeleton, generate the take and scrub between keys. For a movie, select a short uncut section with visible hands and feet. Choose a clear first frame. A test with three pictures and a separate test with 38 detected video poses each generated 100 frames at 30 fps. The tracker adapts the movement to the receiving skeleton. Look for drifting ankles and crossed wrists.
 
-If setup stops, check the connection and space, close the application and rerun the same option. Short paths such as a folder named MW can help on Windows. Keep the extracted application in a writable location.
+## Two performers and a larger cast
+
+Open **Studio → Pictures or video**. Select the partner or paired route, match each performer to an actor, and scrub through the first crossing. If one body hides the other, shorten the interval or choose a clear start. [Run the included dance example](Tango.md).
+
+Add up to four cast members to the scene. Give each actor a track and set A and B marks. Set the shot length and add camera cuts. Review the speaking actor in a close-up before cutting to the group. [Prepare dialogue](Performance.md).
+
+## What is installed
+
+The launcher downloads selected dependencies into Tracking and verifies them against the [package manifest](../Tracking/Packages.json). MediaPipe drawing imports are optional. The installation omits those dependencies. Check space and the network connection if a download stops, then retry the same option. Processing runs locally. Use footage you have permission to process. **Setup CMU.cmd** adds optional BVH actions for the standalone body launcher. [Distribution](Distribution.md) · [Body workflow](R12.md)

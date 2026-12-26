@@ -1,8 +1,12 @@
-# Mortal Works Studio · Credits
+# Mortal Works Studio R13 · Credits
 
-**Created and developed by Jeremy Robb (CognitoJay).**
+Created and developed by **Jeremy Robb (CognitoJay)**.
 
-I built Mortal Works to take a character from a static model to a performance. I’m grateful to the artists, developers and researchers whose work helped me put those steps together.
+## Face and performance
+
+The integrated face fitter uses [Google MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker) for portrait evidence and [PocketSphinx](https://pocketsphinx.readthedocs.io/en/latest/) for local English alignment. Windows speech synthesis uses voices installed on the computer. The application includes the Face notices, package records and the original Nia, Moss and Aster example models under **Face**.
+
+The [five-character comparison](https://cognitojay.github.io/Mortal-Works-Studio/Lookbook.html#speech) uses one original English reading generated with OpenAI Sound. Timing was edited for the demonstration. Mortal Works Studio animated and rendered the characters. FFmpeg assembled the synchronized view. The shots of the dancers retain the [Tango attribution and licence](Docs/Tango.md).
 
 ## Tools and character assets
 
@@ -31,10 +35,10 @@ I used **[World Labs · Atlas](https://atlas.worldlabs.ai/)** for the Lantern Ma
 
 I used [Blender](https://www.blender.org/) and the [Python](https://www.python.org/) scientific and imaging libraries to prepare models, fit rigs and test exports. [Humanoit](https://github.com/azakhary/humanoit) by [Avetis](https://github.com/azakhary) influenced the editing controls and the way I approached eyes, hands and clothing. [Neural Face Rigging](https://arxiv.org/abs/2305.08296) inspired my work on editable facial expressions. I also explored masks and guide cages in earlier prototypes and evaluated [NeDO](https://github.com/Ni-zav/nedo-blender) for clothing simulation.
 
-My [study notes](Docs/Study-notes.md) explain what I learned from each project. The [distribution record](Docs/Distribution.md) lists the components of the browser and Windows editions.
+The [R13 study notes](Docs/Study-notes.md) describe how these ideas were tested in the application. The [distribution record](Docs/Distribution.md) lists the components of the browser and Windows editions.
 
-## R12 motion libraries
+## Body performance libraries
 
 The 120 original body performances were generated for Mortal Works with [NVIDIA Kimodo SOMA RP v1.2](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2) and the [Qwen adapter](https://github.com/ubaada/kimodo-qwen-adapter). Seventeen in-place alternatives bring the included library to 137 actions.
 
-The optional 20 human recordings come from the [Carnegie Mellon University Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/). Thanks to Bruce Hahne for the 2010 BVH conversion and to the [CMU motion archive maintainers](https://github.com/una-dinosauria/cmu-mocap/tree/09a07f54f3bbb58797325f009282d0b2048a2871). [R12 motion guide](Docs/R12.md)
+The optional 20 human recordings come from the [Carnegie Mellon University Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/). Thanks to Bruce Hahne for the 2010 BVH conversion and to the [CMU motion archive maintainers](https://github.com/una-dinosauria/cmu-mocap/tree/09a07f54f3bbb58797325f009282d0b2048a2871). [Body and motion guide](Docs/R12.md)
