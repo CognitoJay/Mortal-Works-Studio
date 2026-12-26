@@ -1,0 +1,82 @@
+{
+  "02_01": {
+    "title": "Walk",
+    "sha256": "cf56db43157acc3d200b3d4215523f54d354a8926bea67e1f6c8031bd335ba7e"
+  },
+  "02_03": {
+    "title": "Jog",
+    "sha256": "6f4d38b92b041221030de2e1058903e0f7a8fa08f9c6c9efabf7df9a128011ac"
+  },
+  "02_06": {
+    "title": "Scoop and lift",
+    "sha256": "8aa5a8a583aeb20f0e66d4985f04b93becfb9af7eac534b20e62934911bf68bc"
+  },
+  "06_14": {
+    "title": "Crossover and shoot",
+    "sha256": "76d42138b69cbb1d00aa5ec2d8f219943b9290522d4d2c9170db138863bf38cd"
+  },
+  "13_12": {
+    "title": "Jump and reach",
+    "sha256": "07843544e8b242ee73c8aa3af7c3a73762f286c0627b18015eda25f86b46b262"
+  },
+  "13_17": {
+    "title": "Boxing",
+    "sha256": "5eba9811c5031d661f013e7269233c21878a9b70be0a1a4bed49baaec0161634"
+  },
+  "13_23": {
+    "title": "Sweep",
+    "sha256": "09963a4e3253caa8273358d40e277f465ef76932e30f6cdfb0c2d6a9e607fedc"
+  },
+  "13_27": {
+    "title": "Point and wave",
+    "sha256": "a39a336da6aedd372ea4f129f02a634a775853a92786510fad5a2a64356ad3ed"
+  },
+  "13_29": {
+    "title": "Twist and squat",
+    "sha256": "bdfcb61b78f4cc0c03c88f275de1e109fe94581a124dae604f1113dbb66691b7"
+  },
+  "13_30": {
+    "title": "Jacks and jog",
+    "sha256": "00d597df6c2aae9a16b5261c40907c169d95f7810f244ac0738b021adbca84d4"
+  },
+  "14_01": {
+    "title": "Sparring",
+    "sha256": "8eb8626892235ec66f815e7950cbba9e3d9a01a8556dd36c56a336fcab81952e"
+  },
+  "14_06": {
+    "title": "Warm-up and stretch",
+    "sha256": "e75bcdec4d6fdeac91571020d0b75d45cd4b2532113e699f465b5b297373ac05"
+  },
+  "14_07": {
+    "title": "Overhead grab",
+    "sha256": "031d088d502663eb82dec1fde19599837b43675b078b64bd90cf7e9d2d2dafe5"
+  },
+  "14_16": {
+    "title": "Broom strokes",
+    "sha256": "ce0b1ce8c25d18962a75d2f386bad74859b810fd9b6bb08e3f74fb71c19f317a"
+  },
+  "14_20": {
+    "title": "Stretch and fold",
+    "sha256": "ca26341f6aeb9002b7255da23fafd0cd0bdf94ffbf5a46084e3f2c355a905ffc"
+  },
+  "14_24": {
+    "title": "Direct traffic",
+    "sha256": "91017c6f937735510f3460897bb660e85e4ef3891da89f7e0c654fc9c93f1278"
+  },
+  "15_04": {
+    "title": "Painting, signals and dance",
+    "sha256": "3f51a5b19f9b54fdb0d046dac46ab85e4fb13a9e89365500c97c360468c2c55d"
+  },
+  "15_06": {
+    "title": "Lean and reach",
+    "sha256": "171b1c9dabe0d044f1da669f1e00c7aeac17493b4a3eda1f89ebc1bf8b4f07cc"
+  },
+  "15_07": {
+    "title": "Tiptoe reach",
+    "sha256": "e2ca5c7c2e21c2a0109ed4ab7c2c8627e0a7f1007345e8f13d915ceb73f83bc6"
+  },
+  "15_12": {
+    "title": "Dribble, throw and dance",
+    "sha256": "51f5f5a465fd8fae40413095f0ac400794a841c2f3d3b11a4b39d43f8343b126"
+  }
+}

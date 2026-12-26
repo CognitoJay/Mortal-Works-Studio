@@ -6,9 +6,10 @@ import sys
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", type=Path, help="Upright, self-contained GLB")
+    parser.add_argument("model", type=Path, help="Neutral, self-contained GLB")
     parser.add_argument("output", type=Path, help="A new directory for this fit")
     parser.add_argument("--mode", choices=["body", "face", "both"], default="both")
+    parser.add_argument("--profile", choices=["auto", "human", "animal", "robot", "monster"], default="auto")
     args = parser.parse_args()
     model = args.model.resolve()
     output = args.output.resolve()
@@ -20,7 +21,7 @@ def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent / "Engine"))
     from rig import process
 
-    report = process(model, output, mode=args.mode)
+    report = process(model, output, mode=args.mode, clearance=True, profile=args.profile)
     if not report.get("glb"):
         parser.exit(1, f"No model was exported. Review {output / 'fit.json'}\n")
     print("Model", output / report["glb"])

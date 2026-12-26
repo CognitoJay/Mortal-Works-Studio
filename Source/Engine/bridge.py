@@ -1,6 +1,6 @@
 import numpy as np
 def split_bridge(v,tri,data,unit):
-    """Separate the tiny closed ring between Her3's lip sheets. Clip each
+    """Separate the tiny closed ring between the lip sheets. Clip each
     triangle on both sides and cover each opening with a recessed cap."""
     from sections import contours
     y=898.04

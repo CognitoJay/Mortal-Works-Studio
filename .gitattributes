@@ -4,6 +4,10 @@ Source/Project/**/*.gd         linguist-language=GDScript linguist-detectable
 Source/Project/**/*.gdshader   linguist-language=GDShader linguist-detectable
 Source/Project/**/*.gdshaderinc linguist-language=GDShader linguist-detectable
 
+Source/Motion/*.bin           binary
+Source/Engine/*.py            text eol=lf
+Source/*.cmd                  text eol=crlf
+
 # Browser lab and lookbook
 Preview/*.mjs                  linguist-language=JavaScript linguist-detectable
 Preview/*.css                  linguist-language=CSS        linguist-detectable

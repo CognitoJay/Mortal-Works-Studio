@@ -8,7 +8,7 @@ from face_sdk import Asset,sha,write_json
 ROOT=Path(__file__).resolve().parent
 def working_environment(run):
     env=os.environ.copy()
-    for name in ('TEMP','TMP','APPDATA','LOCALAPPDATA','BLENDER_USER_CONFIG','NUMBA_CACHE_DIR','USERPROFILE','HOME'):
+    for name in ('TEMP','TMP','APPDATA','LOCALAPPDATA','BLENDER_USER_CONFIG','BLENDER_USER_RESOURCES','BLENDER_USER_EXTENSIONS','NUMBA_CACHE_DIR','USERPROFILE','HOME'):
         d=Path(run)/'scratch'/name
         d.mkdir(exist_ok=True,parents=True)
         env[name]=str(d.resolve())
@@ -24,7 +24,7 @@ def blender_path():
         root=Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/'Blender Foundation'
         choices=sorted(root.glob('Blender */blender.exe'),reverse=True)
         if choices:candidate=str(choices[0])
-    if not candidate:raise ValueError('Blender is needed for .blend files. Choose GLB or install Blender and restart Mortal Works.')
+    if not candidate:raise ValueError('Blender is needed for .blend and .fbx files. Choose GLB or set MW_BLENDER.')
     exe=Path(candidate)
     if not exe.is_file():raise ValueError('Set MW_BLENDER to the installed Blender executable.')
     return exe
@@ -51,8 +51,8 @@ def run_blender(worker,args,folder):
 def read_source(path,out):
     sig=sha(path)
     src=path
-    if path.suffix.lower()=='.blend':
-        print('Opening static Blender scene offline with script execution disabled',flush=True)
+    if path.suffix.lower() in ('.blend','.fbx'):
+        print('Opening static mesh in offline Blender with script execution disabled',flush=True)
         folder=out/'intake'
         folder.mkdir(exist_ok=False)
         src=folder/'Neutral.glb'

@@ -8,9 +8,9 @@ I built the [interactive site](https://cognitojay.github.io/Mortal-Works-Studio/
 
 I publish [selected Windows source](../Source/README.md) alongside the browser project. Original code, character assets and artwork remain © Jeremy Robb. The bundled notices apply to their respective components.
 
-## Windows preview 0.8.0.1
+## Windows R12 · 0.12.0
 
-I packaged the Windows application, local fitting tools, two character presets and selected Studio assets for this preview. Original project material remains © Jeremy Robb. This download does not grant a general license to redistribute my character assets, software or artwork. Third-party components retain their respective licenses.
+I packaged the Windows application, local fitting tools, two character presets and selected Studio assets for [the R12 release](https://github.com/CognitoJay/Mortal-Works-Studio/releases/tag/v0.12.0). Original project material remains © Jeremy Robb. This download does not grant a general license to redistribute my character assets, software or artwork. Third-party components retain their respective licenses.
 
 | Included | Origin and notices |
 | --- | --- |
@@ -21,7 +21,13 @@ I packaged the Windows application, local fitting tools, two character presets a
 | Optional finger gestures | Handcraft by Kevin Ngo, adapted gesture data. [MIT license](../Handcraft/LICENSE) and [three.js notice](../Handcraft/NOTICE). |
 | Local fitting runtime | CPython 3.13.17, NumPy, SciPy, Pillow, packaging, Numba and llvmlite. [Runtime notice](../Runtime/NOTICE.txt), [interpreter license](../Runtime/LICENSE.txt) and [sources](../Runtime/Sources.json). Package-specific license files accompany the libraries in Runtime/Lib in the Windows archive. |
 
+## R12 body and motion tools
+
+[Fit Body and Clothes, Test Walk and Motion Library](R12.md) use the bundled local runtime and an optional separate Blender installation. Windows includes the R12 external fitting engine and the Studio editor with its own compatible motion menu. The 137 included actions come from 120 body performances and 17 in-place alternatives. The editor and web lab use MWM1 and the Windows launcher uses MWM2. Both contain derived motion data. The generation models, prompts, private motion masters, original test characters and individual test scenes are excluded.
+
 ## Separately downloaded components
+
+**Setup CMU.cmd** optionally retrieves 20 BVH recordings from [the pinned conversion mirror](https://github.com/una-dinosauria/cmu-mocap/tree/09a07f54f3bbb58797325f009282d0b2048a2871) and compares them with the [recorded hashes](https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Source/Engine/cmu_clips.json). Credit goes to the [Carnegie Mellon University Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/) and Bruce Hahne for the 2010 BVH conversion. These recordings are separate downloads.
 
 [Setup Motion](Motion-tools.md) retrieves only the tools you select. The [manifest](../Tracking/Packages.json) lists the files and digests. Source projects include [MediaPipe](https://github.com/google-ai-edge/mediapipe), [OpenCV](https://github.com/opencv/opencv), [ONNX Runtime](https://github.com/microsoft/onnxruntime), [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX), [DWPose](https://github.com/IDEA-Research/DWPose), [FFmpeg](https://ffmpeg.org/legal.html), [certifi](https://github.com/certifi/python-certifi), [protobuf](https://github.com/protocolbuffers/protobuf) and [FlatBuffers](https://github.com/google/flatbuffers). Their respective terms apply. The installer omits optional drawing imports in the MediaPipe vision package. You can use a separate installation of [Blender](https://www.blender.org/) for supported Blender operations.
 

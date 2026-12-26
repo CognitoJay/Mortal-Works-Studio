@@ -46,6 +46,16 @@ def geometry(parts):
         return True
     selected=[i for i,p in enumerate(parts) if relevance(p)]
     if len(parts)==1:selected=[0]
+    if len(selected)>1:
+        from garment_fit import garment_kind
+        # A dense hair or garment layer can overwhelm the torso and arm
+        # sections. Only remove layers when there is a full body beneath.
+        core=[i for i in selected if 'groom' not in parts[i]['name'].lower()
+              and not garment_kind(parts[i])]
+        if core:
+            span=max(np.ptp(parts[i]['position'][:,2]) for i in selected)
+            if any(np.ptp(parts[i]['position'][:,2])>.72*span for i in core):
+                selected=core
     explicit=[i for i in selected if ('body' in parts[i]['name'].lower() or 'head' in parts[i]['name'].lower())]
     if explicit and any('body' in parts[i]['name'].lower() and np.ptp(parts[i]['position'][:,2])>.64*max(np.ptp(p['position'][:,2]) for p in parts) for i in explicit):
         selected=explicit
@@ -64,6 +74,53 @@ def group_intervals(q,sep=.013):
     if len(q)<3:return []
     x=q[:,0];idx=x.argsort()
     return [q[k] for k in np.split(idx,np.flatnonzero(np.diff(x[idx])>sep)+1) if len(k)>=3]
+
+def shaft_curves(p,graph,field,maximum,wrist,axis):
+    """Follow connected distal surfaces when noisy isolines split a shaft.
+
+    Descend from each fingertip to the first web. Multiple boundary loops
+    on the same distal component describe one finger, not extra branches.
+    Merged components stay ineligible all the way back into the palm.
+    """
+    paths=[]
+    seeds=[]
+    merged=set()
+    i,j=graph.nonzero()
+    valid=(field[i]>field[j])&(field[j]>=0)
+    i,j=i[valid],j[valid]
+    labels=np.full(len(p),-1,dtype='i4')
+    for h in np.arange(min(.208,maximum-.0006),.031,-.00135):
+        rows=np.flatnonzero(field>=h)
+        if not len(rows):continue
+        _,labels[rows]=connected_components(graph[rows,:][:,rows],directed=False)
+        cut=(field[i]>=h)&(field[j]<h)
+        a,b=i[cut],j[cut]
+        crossing=p[a]+((field[a]-h)/(field[a]-field[b]))[:,None]*(p[b]-p[a])
+        owners=labels[seeds]
+        for k in np.flatnonzero(np.bincount(labels[rows])>=6):
+            roots=np.flatnonzero(owners==k)
+            # Ignore transient dents on the same surface that last only
+            # a few levels. Genuine shafts persist up to the web.
+            mature=[r for r in roots if len(paths[r])>=7]
+            if len(mature)>1 or any(r in merged for r in roots):
+                merged.update(roots)
+                continue
+            boundary=labels[a]==k
+            if boundary.sum()<4:continue
+            pts=crossing[boundary]
+            lo,hi=np.quantile(pts,[.015,.985],axis=0)
+            center=(lo+hi)*.5
+            if max(hi-lo)>.025 or length(center-wrist)>.151 or (center-wrist)@axis<.001:continue
+            if not len(roots):
+                ids=rows[labels[rows]==k]
+                seeds.append(ids[field[ids].argmax()])
+                paths.append([])
+                r=len(paths)-1
+            else:
+                r=max(roots,key=lambda u:len(paths[u]))
+                if length(paths[r][-1]['center']-center)>.006:continue
+            paths[r].append(dict(center=center,span=hi-lo,h=h,ids=np.unique(np.r_[a[boundary],b[boundary]])))
+    return paths
 
 class Guides(Fit):
     def __init__(self,v,t,overrides=None):
@@ -86,7 +143,7 @@ class Guides(Fit):
         self.sx=self.q[:,0];self.sz=self.q[:,2]
         self.order=np.argsort(self.sz)
         self.szh=self.sz[self.order]
-        self.arm_bounds={};self.islands={}
+        self.arm_bounds={};self.islands={};self.lateral=set()
     def band(self,z,width=.005):
         a,b=self.szh.searchsorted([z-width,z+width]);return self.q[self.order[a:b]]
     @staticmethod
@@ -173,13 +230,69 @@ class Guides(Fit):
                 candidates.append((outer-.25*(hi[1]-lo[1]),idx,height))
             if candidates:return max(candidates,key=lambda a:a[0])[1:]
         return np.zeros(0,dtype='i4'),0.
+    def lateral_arm(self,side,sign):
+        """Trace a high open T stance across the body instead of down the sleeve."""
+        v=self.q
+        x=v[:,0]*sign
+        high=(v[:,2]>.56)&(v[:,2]<.88)&(abs(v[:,1]-self.core_y)<.14)
+        if np.sum(high&(x>.365))<80:return False
+        tip=np.quantile(x[high],.9996)
+        if not .39<tip<.59:return False
+        def cross(t,width=.006):
+            patch=v[high&(abs(x-t)<width)]
+            if len(patch)<6:return None
+            lo,hi=self.bbox(patch,.025)
+            return (lo+hi)*.5,hi-lo
+        slices=[cross(t) for t in np.linspace(.15,tip-.085,14)]
+        if any(s is None for s in slices):return False
+        centers,extent=map(np.asarray,zip(*slices))
+        if (np.max(extent[:,1:])>.129 or np.min(extent[:8,2])<.012
+                or np.median(centers[:5,2])<.692
+                or np.max(length(np.diff(centers,axis=0)))>.055):return False
+        # Measure shoulder inside the sleeve and the wrist at the distal
+        # narrowing. Keep the axes independent for slightly asymmetric poses.
+        torso=v[(abs(v[:,2]-.675)<.018)&(x>0)&(x<.144)]
+        if len(torso)<20:return False
+        sx=np.clip(np.quantile(sign*torso[:,0],.97)+.018,.086,.132)
+        sh=np.median(centers[:3],axis=0)
+        sh[0]=sign*sx
+        cap=v[(abs(x-sx)<.012)&(abs(v[:,1]-sh[1])<.06)&(v[:,2]>.716)&(v[:,2]<.863)]
+        if len(cap)>10:sh[2]=.5*(sh[2]+np.quantile(cap[:,2],.95)-.036)
+        candidates=[]
+        for t in np.arange(tip-.132,tip-.072,.0025):
+            sample=cross(t,.004)
+            if sample is None:continue
+            c,d=sample
+            candidates.append((np.linalg.norm(d[1:])+12.*(tip-t-.106)**2,c))
+        if not candidates:return False
+        wrist=min(candidates,key=lambda item:item[0])[1]
+        section=cross(sx+.535*(abs(wrist[0])-sx),.009)
+        if section is None:return False
+        elbow=section[0]
+        if not (.08<length(elbow-wrist)<.216 and .08<length(elbow-sh)<.23):return False
+        clav=np.array([sign*sx*.26,self.core_y-.009,sh[2]-.002])
+        self.record('clavicle.'+side,'chest',clav,'lateral clavicle root')
+        sh=self.record('upperarm.'+side,'clavicle.'+side,sh,'horizontal shoulder and sleeve')
+        elbow=self.record('forearm.'+side,'upperarm.'+side,elbow,'lateral elbow section')
+        wrist=self.record('hand.'+side,'forearm.'+side,wrist,'lateral wrist narrowing')
+        self.arms[side]=(sh,elbow,wrist)
+        self.arm_bounds[side]=float(sh[2])
+        self.hand_frame[side]=False
+        self.islands[side]=(np.flatnonzero(high&(x>sx+.031)),0.)
+        self.lateral.add(side)
+        return True
     def arm(self,side,sign):
+        if self.lateral_arm(side,sign):return
+        from sleeve_guide import sleeve_cap
+        cap_fit=sleeve_cap(self,sign)
         rows=self.arm_sections(sign)
         high=[(a,s) for a,s in rows if .65<a[2]<.80 and .09<a[0]*sign<.24 and .017<s[0]<.11]
         ids,cut=self.arm_island(sign)
         self.islands[side]=(ids,cut)
         if not cut:self.notes['contact.'+side]='Arm or hand joins a garment. Separate it before a full-body bind.'
-        if len(high)<3:
+        if cap_fit is not None:
+            shoulder,top=cap_fit
+        elif len(high)<3:
             if not cut:raise ValueError('Arm and torso are not sufficiently separated on '+side)
             self.notes['arm.'+side]='Upper arm obscured. Check shoulder centre.'
             outer=self.q[ids]
@@ -188,6 +301,9 @@ class Guides(Fit):
             c[0]=sign*np.clip(.5*abs(c[0])+.055,.11,.153)
             c[2]=.715
             high=[(c,np.array([.075,.073,.015]))]
+        if cap_fit is None:shoulder,top=self.dense_cap(rows,high,side,sign)
+        return self.trace_arm(side,sign,shoulder,top,rows,ids,cut)
+    def dense_cap(self,rows,high,side,sign):
         # Extrapolate the arm axis into the shoulder from the upper arm shaft.
         cap=np.median([a for a,s in high[-4:]],axis=0)
         top=cap[2];r=np.median([s[0] for a,s in high[-5:]])*.47
@@ -204,6 +320,9 @@ class Guides(Fit):
             slope=(lowpt-highpt)/max(highpt[2]-lowpt[2],.013)
             xp=highpt[0]-slope[0]*(z0-highpt[2])
             shoulder[0]=sign*np.clip(x*.58+.42*abs(xp),.078,.139)
+        return shoulder,top
+    def trace_arm(self,side,sign,shoulder,top,rows,ids,cut):
+        v=self.q
         clav=shoulder.copy();clav[0]*=.26;clav[2]-=.002
         clav[1]=self.core_y-.009
         self.record('clavicle.'+side,'chest',clav,'clavicle root')
@@ -296,12 +415,22 @@ class Guides(Fit):
             if good:p[:2]=np.median(good,axis=0)[:2]
             return p
         ankle=measured(.05,.12,[sign*.067,pelvis[1]-.001,.048],.064)
+        # A wide work boot can sit entirely outside the usual ankle prior.
+        # Recover the actual shaft when the prior misses the leg in open space.
+        band=self.q[(sign*self.sx>.02)&(self.sz>.078)&(self.sz<.118)]
+        if len(band)>=24:
+            lo,hi=self.bbox(band,.02)
+            outside=ankle[0]<lo[0]-.008 or ankle[0]>hi[0]+.008
+            if outside and .014<hi[0]-lo[0]<.115 and .025<hi[1]-lo[1]<.15 and max(abs(lo[0]),abs(hi[0]))<.235:
+                ankle[:2]=.5*(lo[:2]+hi[:2])
         ankle[1]+=.004
         knee=measured(.22,.33,[ankle[0]*.89,pelvis[1]-.014,.276],.049)
         thigh=measured(.39,.435,[sign*.055,pelvis[1],.516],.045)
         thigh[0]=sign*np.clip(.87*abs(thigh[0]),.04,.075)
         thigh[1]=.58*pelvis[1]+.42*thigh[1]
         knee[1]=.66*knee[1]+.34*(.5*(thigh[1]+ankle[1])-.016)
+        from leg_guide import steer
+        steer(self,sign,ankle,knee,thigh)
         ball=measured(.026,.033,[ankle[0],ankle[1]-.04,.025],.052)
         ball[1]=ankle[1]-np.clip(ankle[1]-ball[1]+.029,.042,.081)
         if not any(z>=.25 for z,p,r in levels):self.notes['skirt.'+side]='Inferred knee and hip inside a shared garment.'
@@ -380,27 +509,41 @@ class Guides(Fit):
                 if j in matches:continue
                 curves.append([r]);nxt.append(len(curves)-1)
             active=nxt
-        branches=[]
-        for curve in curves:
-            if len(curve)<9:continue
+        def qualify(curve):
+            if len(curve)<9:return
             # Robust tip / base ends average the last two closed sections.
             xyz=np.array([r['center'] for r in curve])
             span=np.array([max(r['span']) for r in curve])
             width=np.median(span)
             reach=length(xyz[0]-wrist)
             extent=length(xyz[-1]-xyz[0])
-            if not (.0032<width<.021 and .0105<extent<.084 and .038<reach<.15):continue
-            if reach<length(xyz[-1]-wrist):continue
-            if curve[0]['h']<maxdist*.495:continue
-            branches.append(dict(xyz=xyz,width=width,extent=extent,reach=reach,curve=curve))
-        branches.sort(key=lambda r:-r['extent'])
-        kept=[]
-        for r in branches:
-            if all(length(r['xyz'][0]-e['xyz'][0])>.0065 for e in kept):kept.append(r)
-        branches=kept
+            if not (.0032<width<.021 and .0105<extent<.084 and .038<reach<.15):return
+            if reach<length(xyz[-1]-wrist):return
+            if curve[0]['h']<maxdist*.495:return
+            return dict(xyz=xyz,width=width,extent=extent,reach=reach,curve=curve)
+        def distinct(paths):
+            kept=[]
+            valid_paths=[r for c in paths if (r:=qualify(c)) is not None]
+            for r in sorted(valid_paths,key=lambda r:-r['extent']):
+                if all(length(r['xyz'][0]-e['xyz'][0])>.0065 for e in kept):kept.append(r)
+            return kept
+        branches=distinct(curves)
+        if len(branches)!=5:
+            alternate=distinct(shaft_curves(p,graph,field,maxdist,wrist,axis))
+            note['contour_count']=len(branches)
+            note['shaft_count']=len(alternate)
+            if len(alternate)==5 and len(branches)!=6:
+                branches=alternate
+                note['method']='Connected fingertip surfaces'
         note['branches']=[dict(tip=r['xyz'][0].tolist(),width=float(r['width']),reach=float(r['reach']),length=float(r['extent'])) for r in branches]
         note['detected']=len(branches)
-        if len(branches)!=5:return fail('%d separate fingertip branches measured. Kept a single hand weight region.'%len(branches))
+        # Keep an additional complete shaft on generated or fantasy hands.
+        # A short spur beside a real fingertip must not create a sixth joint chain.
+        extra=(len(branches)==6 and all(b['extent']>.019 and b['reach']>.061 for b in branches))
+        if len(branches)!=5 and not extra:
+            from handfield import trace
+            if trace(self,side,sign,p,graph,field,rows,wrist,axis,note):return
+            return fail('%d separate fingertip branches measured. Kept a single hand weight region.'%len(branches))
         # Thumb is the short outlying branch with an earlier palm attachment.
         # Order the remaining fingers along their knuckle line starting near it.
         tips=np.array([r['xyz'][0] for r in branches])
@@ -408,27 +551,36 @@ class Guides(Fit):
         gaps=length(bases[:,None]-bases[None,:]);np.fill_diagonal(gaps,1.)
         ranking=np.array([r['curve'][-1]['h'] for r in branches])+.42*length(tips-wrist)-.61*gaps.min(1)
         thumb=ranking.argmin()
-        rest=[i for i in range(5) if i!=thumb]
+        rest=[i for i in range(len(branches)) if i!=thumb]
         pts=.6*bases[rest]+.4*tips[rest]
         line=np.linalg.svd(pts-pts.mean(0),full_matrices=False)[2][0]
         if (tips[thumb]-pts.mean(0))@line<0:line=-line
         ordered=[rest[i] for i in np.argsort(-(pts@line))]
         spacing=np.diff(-(pts@line)[np.argsort(-(pts@line))])
-        if spacing.min()<.004 or spacing.max()>.034:return fail('Ambiguous finger ordering. Review palm and tip separation.')
+        if spacing.min()<.004 or spacing.max()>.034:
+            from handfield import trace
+            if trace(self,side,sign,p,graph,field,rows,wrist,axis,note):return
+            return fail('Ambiguous finger ordering. Review palm and tip separation.')
         # A spread fan must originate at the palm. Reject false tips on cuffs or contact props.
         if length(tips[thumb]-pts.mean(0))<.010 or np.ptp(length(tips[rest]-wrist))>.046:
+            from handfield import trace
+            if trace(self,side,sign,p,graph,field,rows,wrist,axis,note):return
             return fail('Unreliable thumb or palm attachment')
-        note['status']='Five persistent branches'
+        note['status']='Six persistent branches' if extra else 'Five persistent branches'
+        if extra:self.notes['extra.'+side]='Six distinct fingertip paths. Check the extra digit before retargeting.'
         note['digit_paths']={}
         self.hand_frame[side]=abs(line[0])>abs(line[1])*.92
-        for name,j in zip(('thumb',*DIGITS),[thumb,*ordered]):
+        for name,j in zip(('thumb',*DIGITS,'extra'),[thumb,*ordered]):
             r=branches[j]
             curve=r['curve'][::-1]
             points=gaussian_filter1d(r['xyz'][::-1].copy(),.9,axis=0,mode='nearest')
             tip=points[-1]
             direction=unit(points[min(6,len(points)-1)]-points[0])
             reach=length(points[0]-wrist)
-            back=min(reach*.46,.018) if name=='thumb' else min(.011,reach*.23)
+            # Set the first knuckle back from its web by the observed
+            # shaft width. A fixed long offset can put adjacent pivots
+            # inside the same moving palm patch on slender hands.
+            back=min(reach*.46,.018) if name=='thumb' else min(.006,.65*r['width'],reach*.23)
             origin=points[0]-back*unit(.55*unit(points[0]-wrist)+.45*direction)
             points=np.vstack([origin,points])
             dist=np.r_[0.,np.cumsum(length(np.diff(points,axis=0)))]
@@ -449,6 +601,8 @@ class Guides(Fit):
             self.leg(side,sign)
             self.arm(side,sign)
             self.fingers(side,sign)
+            from digit_refine import refine as refine_digits
+            refine_digits(self,side)
         self.symmetry={}
         for role in ['upperarm','forearm','hand','thigh','shin','foot','toe']:
             a=self.normalized(role+'.L');b=self.normalized(role+'.R')*[-1.,1.,1.]

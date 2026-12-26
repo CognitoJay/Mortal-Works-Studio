@@ -1,5 +1,7 @@
 # Mortal Works Studio · Windows lookbook
 
+The 14 captures below show the editor workflow. [Windows R12](R12.md) adds separate launchers for fitting bodies and clothing, testing a walk and exporting a full human motion timeline. The new tools work alongside the editor shown here.
+
 [Explore all 14 images interactively](https://cognitojay.github.io/Mortal-Works-Studio/#tour) · [Try the riggers online](https://cognitojay.github.io/Mortal-Works-Studio/#lab) · [Windows release](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest) · [Back to the project](../README.md)
 
 ## 01 · Place the expression

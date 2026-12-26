@@ -42,6 +42,8 @@ These are some of the references I considered when deciding what to test.
 
 ## Body and hands
 
+In [R12](R12.md) I compared 34 characters under the same 20 recordings in two builds. Checking an arm lift helped isolate shoulder grooves, but a cartwheel exposed a different failure. An upper arm can twist almost half a turn without moving the elbow or wrist very far. The hand can follow the intended path while the sleeve folds in on itself. I now check the surface as well as the joint positions.
+
 I started with base meshes for **Elara and Cael** from [Tencent Hunyuan 3D](https://3d.hunyuan.tencent.com/). In a separate Elara study I used [Blender Studio Human Base Meshes](https://download.blender.org/demo/asset-bundles/human-base-meshes/) 1.4.1 to examine the topology around the neck and the way it met a high collar.
 
 I looked at [Reallusion AccuRIG](https://www.reallusion.com/auto-rig/accurig/default.html) for the sequence of placing joints, checking the fit and correcting mistakes. I also considered [a UniRig conversion](https://huggingface.co/ChrisColeTech/unirig). In Mortal Works I check the model for an existing skin and skeleton, estimate joint positions, then let the artist adjust them from the front and side. Up to four joints can influence each vertex.
@@ -64,6 +66,8 @@ I liked how clean [Humanoit](https://humanoit.dev/) felt. Looking through [the s
 I also looked at [GroomLab](https://github.com/thekesslereffect/groomlab) for hair and [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) for mesh queries. I built the interface in Godot. The blue lighting, angled panels and geometric overlay on half of the face grew out of my own experiments with the look of Mortal Works.
 
 ## Anime and clothing
+
+A separate top gives the fitter a surface it can move closer to the shoulder. A strap fused to the torso has no independent surface. On a walking skirt, fitting the weights reduced the number of frames with skin intersections only slightly. For a short take I can check the legs and hands between frames and save an extra Blender correction for that motion. Retiming the take invalidates the correction.
 
 ### Mazat and the first anime wardrobe
 

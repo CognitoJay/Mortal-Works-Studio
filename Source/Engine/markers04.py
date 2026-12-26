@@ -98,6 +98,59 @@ def extrema(d):
     return n,lip,signal,eye,score
 
 
+def relief_guides(depth,n):
+    """Find a recessed pair of sockets and a groove between two raised lips.
+
+    All distances are thousandths of the measured height. The bilateral checks
+    matter for untextured heads where a single cast shadow is unreliable.
+    """
+    xn,yn,zn=n
+    if not np.isfinite(n).all():return
+    z=gaussian_filter(np.maximum(depth,-400.),1.15)
+    def sample(x,y):
+        col,row=pixel(xn+np.asarray(x),yn+np.asarray(y))
+        return z[np.rint(row).astype(int),np.rint(col).astype(int)]
+    sides={}
+    nose=sample(0,0)
+    if nose-sample(0,-7.)<2. or nose-sample(0,10.)<1.8:return
+    for side,sign in (('L',1),('R',-1)):
+        cheek=sample(sign*np.arange(11.,15.,.25),0)
+        if not 4.5<nose-np.median(cheek)<30.:return
+        x=sign*np.arange(10.,25.,.25)
+        y=np.arange(12.,27.,.25)[:,None]
+        c=sample(x,y)
+        up=sample(x,y+10.)-c
+        low=sample(x,y-10.)-c
+        pocket=np.minimum(up,low)
+        valid=(c>zn-36.)&(up>1.4)&(low>1.1)&(pocket<12.)
+        score=np.mean(np.where(valid,np.minimum(pocket,6.),0.),axis=1)
+        if score.max()<1.1:return
+        # Place the guide at the center of the hollow, not the brow shadow.
+        weights=np.where(score[:,None]>.60*score.max(),valid*np.clip(pocket,0.,5.),0.)
+        weights*=np.exp(-.5*((y-19.)/5.)**2)
+        ex=float((x*weights).sum()/weights.sum())
+        ey=float((y*weights).sum()/weights.sum())
+        if not 12.<ex*sign<23.:return
+
+        # Search each half independently for two local peaks separated by a
+        # shallow trough. Reject a chin fold with relief on only one side.
+        x=sign*np.arange(.25,6.,.25)
+        y=-np.arange(11.,23.,.25)[:,None]
+        c=sample(x,y)
+        up=np.maximum.reduce([sample(x,y+i) for i in (3.,3.5,4.,4.5,5.)])-c
+        low=np.maximum.reduce([sample(x,y-i) for i in (3.,3.5,4.,4.5,5.)])-c
+        crease=np.minimum(up,low)
+        peak=np.median(crease,axis=1)
+        idx=int(np.argmax(peak))
+        if (idx in (0,len(peak)-1) or peak[idx]<.16 or
+                np.mean(crease[idx]>.10)<.69 or np.min(c[idx])<zn-25.):return
+        sides[side]=dict(x=xn+ex,y=yn+ey,mouth=float(yn+y[idx,0]),
+                         socket=float(score.max()),groove=float(peak[idx]))
+    left,right=sides.values()
+    if abs(left['mouth']-right['mouth'])>1.25 or abs(left['y']-right['y'])>2.5:return
+    if abs(left['x']+right['x']-2*xn)>4.:return
+    return sides
+
 def measure(d,manual=None):
     """Estimate paired eyes and the mouth from expression-neutral relief and local contrast."""
     X,Y,y,z,rgb,empty=rows(d)
@@ -107,8 +160,13 @@ def measure(d,manual=None):
     ye=float(world(0,np.argmax(eye_row))[1])
     m=manual or {}
     warnings=[]
-    if lip.max()<.079:warnings.append('Mouth crease is obscured or indistinct')
-    if eye_row.max()<.27:warnings.append('Weak paired eye texture')
+    relief=relief_guides(z,n) if lip.max()<.125 or eye_row.max()<.27 else None
+    if relief:
+        ym=.5*(relief['L']['mouth']+relief['R']['mouth'])
+        ye=.5*(relief['L']['y']+relief['R']['y'])
+    else:
+        if lip.max()<.079:warnings.append('Mouth crease is obscured or indistinct')
+        if eye_row.max()<.27:warnings.append('Weak paired eye texture')
     if not (23<ye-ym<62):warnings.append('Unusual eye to mouth spacing')
     if 'nose' in m:x0,yn=m['nose'][:2]
     if 'mouth' in m:x0,ym=m['mouth'][:2]
@@ -126,6 +184,11 @@ def measure(d,manual=None):
         key='eye'+label
         if key in m and len(m[key])==5:
             eyes[label]=[float(value) for value in m[key]];continue
+        if relief:
+            socket=relief[label]
+            guide=[socket['x'],socket['y'],10.2*shape,3.9*shape,0.]
+            eyes[label]=list(m.get(key,[]))+guide[len(m.get(key,[])):]
+            continue
         if not inside.any():
             warnings.append('No visible eye surface '+label)
             continue
@@ -161,6 +224,8 @@ def measure(d,manual=None):
             raise ValueError('Invalid eye landmarks')
     result=dict(nose=list(map(float,(x0,yn,zn))),mouth=list(map(float,(x0,ym,half))),eyes=eyes,scale=float(shape),confidence=dict(lip=float(lip.max()),eyes=float(eye_row.max())),warnings=warnings,
                 manual=list(m))
+    if relief:
+        result['relief']=relief
     return result
 
 def annotate(d,result,path):

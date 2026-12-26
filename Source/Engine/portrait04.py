@@ -206,6 +206,42 @@ def generate(v,axes,d,f,plan,native,brow_only=False,part_kind='skin'):
     return fields
 
 
+def socket_gain(a,key,v,axes,fields):
+    """Bound combined compression on a fused socket without movable eyelids."""
+    keys=[k for k in ('BlinkL','BlinkR','Squint') if key in fields.get(k,{})]
+    if not keys:return 1.
+    prim=a.primitive(*key)
+    tri=(a.array(prim['indices']) if 'indices' in prim else np.arange(len(v))).reshape(-1,3)
+    moved=np.unique(np.concatenate([fields[k][key].rows for k in keys]))
+    hit=tri[np.isin(tri,moved).any(1)]
+    if not len(hit):return 1.
+    ids,local=np.unique(hit,return_inverse=True)
+    local=local.reshape(-1,3)
+    q=v[ids]
+    def area(p):
+        a,b,c=p[local].transpose(1,0,2)
+        return np.cross(b-a,c-a)
+    initial=area(q)
+    norm=(initial*initial).sum(1)
+    usable=norm>1.e-12
+    inv=np.linalg.inv(axes)
+    def change(name):
+        field=fields.get(name,{}).get(key)
+        return field.at(ids)@inv if isinstance(field,SparseField) else np.zeros_like(q)
+    blink=change('BlinkL')+change('BlinkR')
+    squint=change('Squint')
+    mix=change('Smile')+change('BrowDown')
+    # Overlapping blink and squint can invert a coarse polygon. Keep 15% of
+    # the original projected area under each tested full-dose combination.
+    for gain in (1.,.85,.75,.65,.55,.45,.35,.25,.15,0.):
+        poses=(q+gain*blink,q+gain*squint,q+gain*(blink+squint),q+gain*(blink+squint)+mix)
+        if all(np.all((area(p)*initial).sum(1)[usable]>=.15*norm[usable]) for p in poses):break
+    for name in keys:
+        if gain==0.:fields.pop(name)
+        else:
+            for field in fields[name].values():field.values*=gain
+    return gain
+
 def creator_lids(a,fields,main_index):
     """Use the authored rim and lash displacements in a Studio snapshot."""
     if a.doc.get('asset',{}).get('generator')!='Mortal Works Genesis':return False
@@ -250,7 +286,7 @@ def build(a,out,marks=None):
     plan=None
     if 'JawAh' in native:
         report['mouth']='Authored jaw shape'
-    elif prim.get('targets') or preserve:
+    elif preserve or (prim.get('targets') and not (f.get('relief') and seam04.passive_shapes(a,prim))):
         report['mouth']='Original surface retained'
     else:
         tri=a.array(prim['indices']).reshape(-1,3) if 'indices' in prim else np.arange(len(v)).reshape(-1,3)
@@ -302,17 +338,37 @@ def build(a,out,marks=None):
             delta[:,0]*=-1.
             field=SparseField(len(q),np.arange(len(q)),delta@frame)
             if len(field.rows):fields['GazeR'][m,j]=field
-    if creator_lids(a,fields,(mi,pi)):
+    from portrait_lids import fit as fit_lids
+    lids=fit_lids(a,(mi,pi),v,axes,d,f,fields,native)
+    authored_lids=creator_lids(a,fields,(mi,pi))
+    if authored_lids:
         report['eyes']='Genesis eyelid margins and optical discs with matching lashes where present'
         report['lid_rows']={name:{str(k):len(v.rows) for k,v in fields[name].items()} for name in ('BlinkL','BlinkR')}
+    elif lids:
+        report['eyes']='Paired eyelid rims with separate optical surfaces'
     elif 'BlinkL' in native and 'BlinkR' in native:report['eyes']='Authored eyelids'
     elif 'BlinkL' in fields and 'BlinkR' in fields:
-        report['eyes']='Painted eye compression. Inspect full closure from the side.'
-        report['notes'].append('Painted eyes move with the skin. No separate eyeball or gaze rig.')
+        if f.get('relief'):
+            report['eyes']='Socket surface compression. Check the eye guides.'
+            report['notes'].append('Depth guides fit the socket surface. No separate eyeballs or gaze.')
+            if not native:
+                report['socket_gain']=socket_gain(a,(mi,pi),v,axes,fields)
+                if report['socket_gain']==0.:
+                    report['eyes']='Socket movement withheld to protect the mesh.'
+        else:
+            report['eyes']='Painted eye compression. Inspect full closure from the side.'
+            report['notes'].append('Painted eyes move with the skin. No separate eyeball or gaze rig.')
     else:report['eyes']='Sparse eye geometry. Blinks withheld when unsupported.'
+    if lids:
+        if lids['gaze']:report['eyes']+=' and horizontal disc gaze'
+        if authored_lids:
+            for side,details in lids['sides'].items():
+                details['lash_rows']=sum(len(field.rows) for key,field in fields['Blink'+side].items() if key!=(mi,pi))
+        report['eye_fit']=lids
     names=[k for k in ORDER if fields.get(k)]
     report['controls']=names
-    report['status']='Full motion review' if 'JawAh' in fields and {'BlinkL','BlinkR'}<=set(names) else 'Limited facial motion'
+    full_lids=authored_lids or lids or {'BlinkL','BlinkR'}<=set(native)
+    report['status']='Full motion review' if 'JawAh' in fields and full_lids else 'Limited facial motion'
     write_json(out/'face.json',report)
     return {k:fields[k] for k in names},report
 

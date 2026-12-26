@@ -12,11 +12,25 @@ I built Mortal Works so I could start with a static character, give her a perfor
 
 **Try it in your browser.** Fit a skeleton, shape an expression, preview a scene and save an animated GLB. Start with Elara or Cael, or open a model from your computer. No download or account is needed to get started. Your model stays on your device.
 
-### Motion library
+## Windows R12 · Fit a body and its clothes
+
+[**Download for Windows x64**](https://github.com/CognitoJay/Mortal-Works-Studio/releases/tag/v0.12.0) · [Setup and test results](Docs/R12.md) · [See the Windows tools](https://cognitojay.github.io/Mortal-Works-Studio/#windows)
+
+Drag a character onto **Fit Body and Clothes.cmd** to build a skeleton, bind the mesh and fit supported garments without placing joint markers. Start with a neutral GLB, FBX or Blender model. Keep the resulting **Body.glb** for review or open **Editable.blend** to pose it in Blender.
+
+| Character | How to check the result |
+| --- | --- |
+| Human | Drop the source or a fitted body on **Test Walk.cmd** for a five-second walk. Inspect the shoulders and watch the clothing at the hips and knees. |
+| Standing quadruped | Use a raised head and four distinct feet. Try the rig’s own stride. Animal clothing remains unverified. |
+| Upright monster or robot | Start with two distinct arms and legs. Check the included actions for flexing armor or misidentified limbs. |
+
+**Motion Library.cmd** transfers 137 included actions to compatible human fits. **Setup CMU.cmd** adds 20 optional recordings. The 157-action playlist is specific to this Windows tool. Separate tops and short skirt takes can receive extra corrections. Fused straps, long skirts, rolls and extreme arm twists still need review. [What the Blender tests measured](Docs/R12.md#what-the-r12-tests-measured)
+
+## Browser motion library
 
 Build a **Body** or **Both** rig in the [browser lab](https://cognitojay.github.io/Mortal-Works-Studio/#lab). Pick a category, select a clip, and scrub or play it. Export one motion or check **Export all 137 clips** to take the whole library into a game or Blender. The preview follows the hips. Choose **In place** to remove horizontal travel in the exported clip. [How the library works](Preview/Motions.md)
 
-### Your first take
+### Your first browser take
 
 1. **[Open the rig lab](https://cognitojay.github.io/Mortal-Works-Studio/#lab)** and choose **Both**, **Face** or **Body**. Switch between the two front views to check the blue guides. Drag a guide to correct the fit on both sides.
 2. **Build rig** unlocks the pose controls. Try a head turn with a raised brow, then lift the arms. Use **Orbit** to check the pose from the side.
@@ -67,26 +81,26 @@ I wrote the desktop fitters in [Python](Source/Engine/rig.py) and the animation 
 | Explore | Follow the implementation |
 | --- | --- |
 | [Browser lab](Preview/README.md) | [Landmarks, joint weights and expression fields](Preview/fit.mjs) · [Viewport, playback and GLB export](Preview/lab.mjs) |
-| [Windows body fitter](Source/Engine/bind04.py#L483) | [Anatomical guides](Source/Engine/anatomy04.py#L68) · [Skin weights](Source/Engine/bind04.py#L279) |
-| [Windows face fitter](Source/Engine/portrait04.py#L230) | [Feature detection](Source/Engine/markers04.py#L101) · [Expression targets](Source/Engine/portrait04.py#L319) · [Face grid shader](Source/Project/studio/chart.gdshaderinc#L19) |
+| [Windows body fitter](Source/Engine/bind04.py) | [Anatomical guides](Source/Engine/anatomy04.py) · [Skin weights](Source/Engine/bind04.py) |
+| [Windows face fitter](Source/Engine/portrait04.py) | [Feature detection](Source/Engine/markers04.py) · [Expression targets](Source/Engine/portrait04.py) · [Face grid shader](Source/Project/studio/chart.gdshaderinc#L19) |
 | [Motion transfer](Source/Project/director/motion_transfer.gd#L138) | [Rest poses and joint alignment](Source/Project/director/motion_transfer.gd#L138) · [Directing a shot](Source/Project/director/direction.gd#L67) |
 
-[**Run the Python fitters**](Source/README.md#run-the-python-fitters) on your own model. On the film’s input, the [combined pipeline](Source/Engine/rig.py#L136) produced a byte-for-byte match for the Windows editor’s GLB.
+[**Run the Python fitters**](Source/README.md#run-the-python-fitters) on your own model. Follow the [profile selection](Source/Engine/creature_fit.py), [garment fitting](Source/Engine/garment_fit.py) and [motion transfer](Source/Engine/body_capture.py) in R12.
 
-## Windows studio
+## Install the Windows editor
 
 The [browser edition](https://cognitojay.github.io/Mortal-Works-Studio/) includes the live body and face riggers, pose playback, GLB export, ink shading and a single-actor stage preview. For character sculpting, wardrobe editing, individual finger controls, reference tracking and scene direction, use the **[portable Windows x64 release](https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest)**.
 
 <details>
-<summary><strong>Install and run the Windows preview</strong></summary>
+<summary><strong>Install and run Windows R12</strong></summary>
 
-1. Download [Mortal-Works-Studio-0.8.0.1-Windows-x64.zip](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/Mortal-Works-Studio-0.8.0.1-Windows-x64.zip). The app is unsigned. Compare its SHA-256 with [the published checksums](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.8.0.1/SHA256SUMS.txt) before opening it.
+1. Download [Mortal-Works-Studio-0.12.0-Windows-x64.zip](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.12.0/Mortal-Works-Studio-0.12.0-Windows-x64.zip). The app is unsigned. Compare its SHA-256 with [the published checksums](https://github.com/CognitoJay/Mortal-Works-Studio/releases/download/v0.12.0/SHA256SUMS.txt) before opening it.
 2. Extract the whole ZIP to a short, writable folder. Keep the folders together and run **Start Mortal Works.cmd**. The core editor works offline. The ZIP also contains **Lookbook.html**.
 3. Choose **Create** for the presets or **Build rig → Body + face** to fit a neutral GLB. Use **Motion → Add to Studio** to stage an actor. Choose **Motion → Export → Export rigged GLB** to save the character and clips.
 
-**Setup Motion.cmd** installs optional tracking and movie tools. Blender is optional for Blender-specific operations. For a portable Blender install, set **MW_BLENDER** to the full path of its executable.
+**Setup Motion.cmd** installs optional tracking and movie tools. Install Blender separately for FBX and Blender input, editable scenes and playback timelines. For a portable Blender install, set **MW_BLENDER** to the full path of its executable.
 
-The main branch contains the browser project and selected desktop source. The Windows application is packaged separately in the named release ZIP. Anime ink is a viewport effect. The private avatar catalogue and motion packs are excluded from both public editions.
+The main branch contains the browser project and selected desktop source. The Windows application is packaged separately in the named release ZIP. Anime ink is a viewport effect. The Studio bank contains derived body tracks. Private characters, test scenes and the generation archive are excluded.
 
 </details>
 

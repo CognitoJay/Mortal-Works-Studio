@@ -3,31 +3,31 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050a18">
-<title>Mortal Works Studio · Rig a character in your browser</title>
-<meta name="description" content="Try body and face rigging in your browser. Pose a character, animate an expression and export a GLB. An independent project by Jeremy Robb.">
+<title>Mortal Works Studio · Browser rig lab and Windows R12</title>
+<meta name="description" content="Rig and animate a human GLB in the browser. On Windows, fit bodies and clothes, rig quadrupeds and humanoid creatures, and test motion in Blender.">
 <meta property="og:title" content="Mortal Works Studio · From mesh to performance">
 <meta property="og:image" content="https://cognitojay.github.io/Mortal-Works-Studio/Preview/assets/share.jpg">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Elara with Mortal Works facial rigging guides">
-<meta property="og:description" content="Fit a character, mix a pose and export an animated GLB in your browser. An independent project by Jeremy Robb.">
+<meta property="og:description" content="Try Jeremy Robb’s browser rig lab or explore automatic body and clothing fitting in Mortal Works Studio R12 for Windows.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="Preview/assets/prism.svg"><link rel="stylesheet" href="Preview/studio.css?v=5">
+<link rel="icon" href="Preview/assets/prism.svg"><link rel="stylesheet" href="Preview/studio.css?v=12">
 <script type="module" src="Preview/show.mjs?v=5"></script>
 </head>
 <body>
 <header><div class="wrap top"><a class="logo" href="#home"><img src="Preview/assets/prism.svg" alt="">Mortal Works<span>Studio</span></a>
-<nav><a href="#lab">Rig lab</a><a href="#tour">Lookbook</a><a href="#stage">Studio</a><a href="#code">Source</a></nav>
-<a class="button ghost" href="https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest">Windows <span>↓</span></a></div></header>
+<nav><a href="#lab">Rig lab</a><a href="#windows">R12 tools</a><a href="#tour">Lookbook</a><a href="#stage">Studio</a><a href="#code">Source</a></nav>
+<a class="button ghost" aria-label="Windows R12 release for x64" href="https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest">Windows <span aria-hidden="true">↓</span></a></div></header>
 <main id="home">
 <section class="hero">
 <div class="heroart" aria-hidden="true"><video id="portrait" autoplay loop playsinline muted poster="Preview/assets/portrait.jpg" src="Preview/assets/expression.mp4"></video></div>
 <div class="wrap lead">
-<div class="eyebrow"><i></i> Mortal Works Studio &nbsp;/&nbsp; Interactive edition</div>
+<div class="eyebrow"><i></i> Mortal Works Studio &nbsp;/&nbsp; Browser lab</div>
 <h1>From mesh to<br><em>performance.</em></h1>
-<p>Build a rig, shape a smile and export your first take. Start with Elara, Cael or your own GLB. Your model stays on your device.</p>
-<div class="actions"><a class="button main" href="#lab">Try the riggers <span>↗</span></a><button class="button watch" id="watch"><span>▶</span> Watch 30 seconds</button></div>
+<p>Build a rig, shape a smile and export your first take. Start with Elara, Cael or your own human GLB. Your model stays on your device.</p>
+<div class="actions"><a class="button main" href="#lab">Try the rig lab <span>↗</span></a><button class="button watch" id="watch"><span>▶</span> Watch 30 seconds</button></div>
 </div>
-<div class="wrap herofoot"><span>Created by <a href="https://github.com/CognitoJay">Jeremy Robb</a></span><button id="motion" aria-label="Pause face animation">Ⅱ &nbsp; Face rig &nbsp; / &nbsp; Elara</button></div>
+<div class="wrap herofoot"><a href="#windows">Windows R12 &nbsp;/&nbsp; Body and clothing tools ↓</a><button id="motion" aria-label="Pause face animation">Ⅱ &nbsp; Face rig &nbsp; / &nbsp; Elara</button></div>
 </section>
 <div class="wrap">
 <section id="rigging">
@@ -63,16 +63,29 @@
 <button class="button main wide" id="export" disabled>Export GLB <span>↓</span></button></aside>
 </div>
 <div class="labnote"><span id="status" role="status">Models load when this section comes into view.</span><a href="#stage">Try this take on a set ↓</a></div>
-<p class="fine">The web fitter creates up to 21 joints and four expressions. Choose a body motion to export the selected clip, or use the sliders to build a 2.6-second take. Reset to export the neutral rig. Anime ink changes the viewport only. For detailed finger weights, eyelids, video tracking and scene editing, use the Windows edition.</p>
+<p class="fine">The browser lab fits up to 21 joints and four expressions. Choose <strong>Body</strong> or <strong>Both</strong> to try 137 clips, or use the sliders to build a 2.6-second take. Reset to export the neutral rig. Anime ink changes the viewport only.</p>
 </section>
-<section id="tour"><div class="sectionhead"><div><div class="eyebrow">02 &nbsp;/&nbsp; Windows lookbook</div><h2>Inside the editor.</h2></div><p>Explore 14 captures from the Windows preview. Follow a character through modeling, hand fitting, facial animation and export.</p></div>
+<section id="windows" aria-labelledby="windowsTitle">
+<div class="sectionhead"><div><div class="eyebrow">02 &nbsp;/&nbsp; Windows R12</div><h2 id="windowsTitle">Fit bodies and clothes.</h2></div><p>Drop a neutral model onto a Windows launcher. R12 places joints and assigns weights automatically. With Blender installed, you can edit the rig and inspect the clothes in motion.</p></div>
+<dl class="launchers">
+<div><dt>Fit Body and Clothes.cmd</dt><dd>Start with a human, a standing quadruped or an upright monster or robot. Get a skinned <strong>Body.glb</strong> and, with Blender, <strong>Editable.blend</strong>.</dd></div>
+<div><dt>Test Walk.cmd</dt><dd>Try a five-second walk on an imported human. Watch the shoulder straps as the arms swing and check the skirt as each knee comes forward.</dd></div>
+<div><dt>Motion Library.cmd</dt><dd>Keep <strong>skin.npz</strong> beside <strong>Body.glb</strong> to try 137 clips on a fitted human. Run <strong>Setup CMU.cmd</strong> to add 20 recordings for 157 actions in all.</dd></div>
+</dl>
+<details class="fitnotes"><summary>Which models and clothes work best?</summary>
+<p>Use an uncompressed GLB, or install Blender for FBX and static .blend files. Keep arms away from the torso. For quadrupeds, separate all four feet and raise the head. Monsters and robots need two arms and two legs. These rigs have their own motion tests.</p>
+<p>On humans, give close-fitting garments separate meshes and names such as Shirt or Pants. A fused shirt moves with the body. Clothing on animals is unverified. Check deep bends, raised arms and long skirts for clipping. Blender can soften shoulder creases on supported meshes and correct a skirt for a single walk. Those corrections stay in Blender.</p>
+</details>
+<div class="actions"><a class="button main" href="https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest">Get Windows R12 <span aria-hidden="true">↓</span></a><a class="guide" href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Docs/R12.md">Setup, test results and limits ↗</a></div>
+</section>
+<section id="tour"><div class="sectionhead"><div><div class="eyebrow">03 &nbsp;/&nbsp; Windows lookbook</div><h2>Inside the editor.</h2></div><p>Follow a character through modeling, hand fitting, facial animation and export in 14 captures from the earlier Windows preview.</p></div>
 <div class="tour" tabindex="0" aria-label="Windows lookbook. Use left and right arrows to browse.">
 <div class="tabs" id="chapters"></div>
 <button class="shot" id="zoomShot" title="View full-size screenshot"><img id="screen" src="Review/Public/01-face-rig.jpg" alt="Facial rigging controls" loading="lazy"></button>
 <div class="tourbar"><div><div id="tourCount" class="eyebrow"></div><h3 id="shotTitle"></h3><p id="shotNote"></p></div><div class="actions"><button id="prev" aria-label="Previous capture">←</button><button id="next" aria-label="Next capture">→</button></div></div>
 <div id="strip"></div></div>
 </section>
-<section id="stage"><div class="sectionhead"><div><div class="eyebrow">03 &nbsp;/&nbsp; Studio</div><h2>Choose a setting.</h2></div><p>Play your take against still views of nine sets and eight backdrops. Drag the actor across the scene. The Windows editor adds 3D staging, linked performers, floor locking and camera cuts.</p></div>
+<section id="stage"><div class="sectionhead"><div><div class="eyebrow">04 &nbsp;/&nbsp; Studio</div><h2>Choose a setting.</h2></div><p>Play your take against still views of nine sets and eight backdrops. Drag the actor across the scene. The Windows editor adds 3D staging, linked performers, floor locking and camera cuts.</p></div>
 <div class="stagegrid"><div id="stageView" class="setshot"><img id="setArt" src="Preview/assets/crown.webp" alt="Crownfall" loading="lazy"><canvas id="performer" aria-label="Move the actor left or right" hidden></canvas><div><div id="type" class="eyebrow">3D set</div><h3 id="setTitle">Crownfall</h3></div></div>
 <div><div id="locations" class="switch"><button data-cat="0" aria-pressed="true">3D sets</button><button data-cat="1">Backdrops</button></div><div id="places"></div></div></div>
 <div class="stageTools">
@@ -83,15 +96,15 @@
 <button id="clearStage" class="outline" disabled>Hide actor</button></div>
 <div class="labnote"><span id="stageInfo" role="status">Preparing the actor…</span><a href="#lab">Edit your take ↗</a></div>
 </section>
-<section id="code"><div class="sectionhead"><div><div class="eyebrow">04 &nbsp;/&nbsp; Source code</div><h2>Under the skin.</h2></div><p>The Windows fitters are available as runnable Python. The browser uses a lighter JavaScript implementation. See how each one works.</p></div>
+<section id="code"><div class="sectionhead"><div><div class="eyebrow">05 &nbsp;/&nbsp; Source code</div><h2>Under the skin.</h2></div><p>Explore the Windows fitters in Python, the Studio motion tools in Godot and the <a class="guide" href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Preview/README.md">browser lab in JavaScript</a>.</p></div>
 <div class="cards">
-<a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Source/Engine/portrait04.py#L230"><img src="Preview/assets/face-card.webp" alt="Facial markers" loading="lazy"><h3>Face rig <span>↗</span></h3><p>Read surface relief, locate landmarks and form editable expressions.</p></a>
-<a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Source/Engine/bind04.py#L483"><img src="Preview/assets/hand-card.webp" alt="Finger joints" loading="lazy"><h3>Body rig <span>↗</span></h3><p>Place anatomical guides, estimate joint positions and distribute skin weights.</p></a>
+<a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Source/Engine/portrait04.py"><img src="Preview/assets/face-card.webp" alt="Facial markers" loading="lazy"><h3>Face rig <span>↗</span></h3><p>Read surface relief, locate landmarks and form editable expressions.</p></a>
+<a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Source/Engine/bind04.py"><img src="Preview/assets/hand-card.webp" alt="Finger joints" loading="lazy"><h3>Body rig <span>↗</span></h3><p>See how the fitter assigns skin weights to the body, fingers and clothing.</p></a>
 <a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Source/Project/director/motion_transfer.gd#L138"><img src="Preview/assets/body-card.webp" alt="Body skeleton" loading="lazy"><h3>Motion transfer <span>↗</span></h3><p>Account for different rest poses when transferring a gesture between actors.</p></a>
 </div>
-<div class="end"><div><div class="eyebrow">Windows x64 &nbsp; / &nbsp; 0.8.0.1</div><h2>Take it into Studio.</h2><p>Get the full editor, optional motion tracking, Belen Gisele’s credited Tango sample and the offline lookbook.</p></div><a class="button main" href="https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest">Windows release <span>↓</span></a></div>
+<div class="end"><div><div class="eyebrow">Windows x64 &nbsp; / &nbsp; R12</div><h2>Take it into Studio.</h2><p>Start with the <a class="guide" href="#windows">automatic rigging tools</a>, then open the fitted GLB in the editor to pose the character and stage a shot.</p></div><a class="button main" href="https://github.com/CognitoJay/Mortal-Works-Studio/releases/latest">Windows release <span>↓</span></a></div>
 </section>
-<footer><div>Created and developed by <b>Jeremy Robb</b> (CognitoJay).</div><nav><a href="https://github.com/CognitoJay/Mortal-Works-Studio">GitHub</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/CREDITS.md">Credits</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Docs/Study-notes.md">Study notes</a><a href="Preview/vendor/THREE-LICENSE.txt">Three.js</a></nav></footer>
+<footer><div>Created and developed by <a href="https://github.com/CognitoJay"><b>Jeremy Robb</b> (CognitoJay)</a>.</div><nav><a href="https://github.com/CognitoJay/Mortal-Works-Studio">GitHub</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/CREDITS.md">Credits</a><a href="https://github.com/CognitoJay/Mortal-Works-Studio/blob/main/Docs/Study-notes.md">Study notes</a><a href="Preview/vendor/THREE-LICENSE.txt">Three.js</a></nav></footer>
 </div></main>
 <dialog id="delivery" aria-labelledby="deliveryTitle">
 <div class="eyebrow">Binary glTF &nbsp; / &nbsp; 2.0</div><h3 id="deliveryTitle">Your rig is ready.</h3>

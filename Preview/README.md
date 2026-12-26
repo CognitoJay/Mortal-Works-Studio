@@ -1,5 +1,7 @@
 # The browser rig lab
 
+This is the in-browser human fitter. For automatic garment fitting, standing quadrupeds, upright robots and monsters, or a Blender timeline, see [Windows R12](../Docs/R12.md). The browser uses its own 21-joint body rig and 137 actions.
+
 [Open the lab](https://cognitojay.github.io/Mortal-Works-Studio/#lab) · [Try the interactive lookbook](https://cognitojay.github.io/Mortal-Works-Studio/#tour) · [Explore the Windows riggers](../Source/README.md)
 
 I built this preview to make a complete fitting pass possible in a browser. Elara and Cael begin as neutral meshes. The skeleton, weights, facial controls and animation are generated on your device.

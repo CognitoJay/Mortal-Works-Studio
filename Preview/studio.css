@@ -52,7 +52,9 @@ nav{gap:clamp(17px,3vw,50px);font-size:15px;color:#c9daf5}
 .watch{gap:11px}
 .watch span{font-size:13px}
 .herofoot{position:absolute;inset:auto 0 22px;letter-spacing:.055em;font-weight:400;font-size:11px;color:#9ab6d8}
-.herofoot a{color:white}
+.herofoot a{color:white;padding:8px 0}
+.herofoot a:hover,.guide{color:var(--sky);text-decoration:underline;text-underline-offset:4px}
+.guide:hover{color:white}
 #motion{white-space:pre;text-transform:uppercase;letter-spacing:.06em;padding:7px 14px;background:#06142cbb;border:1px solid #233f67;border-radius:4px;color:#c4e6ff}
 .wrap>section{padding:clamp(52px,6.4vw,97px) 0 0}
 .sectionhead{margin-bottom:30px;align-items:flex-end}
@@ -109,6 +111,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;outline:0}
 .labnote a{flex-shrink:0;color:#c5dfff}
 .fine{font-size:14px;max-width:93ch}
 
+.launchers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-block:1px solid var(--line)}
+.launchers div{padding:24px clamp(18px,2.1vw,32px);border-inline-start:1px solid var(--line)}
+.launchers div:first-child{padding-inline-start:0;border:0}
+.launchers div:last-child{padding-inline-end:0}
+.launchers dt{font:600 clamp(18px,1.55vw,23px)/1.25 Arc,'Segoe UI',sans-serif;color:var(--sky)}
+.launchers dd{margin:10px 0 0;color:var(--muted)}
+.launchers strong{font-weight:600;color:var(--ice)}
+.fitnotes{font-size:16px;border-bottom:1px solid var(--line)}
+.fitnotes summary{padding:16px 0;color:var(--ice);font-weight:600}
+.fitnotes p{max-width:82ch;margin:0 0 16px}
+#windows .actions{margin-top:24px;gap:16px 24px}
+
 .tour{padding:18px;background:linear-gradient(135deg,#0f2247,#070e1e 66%)}
 .tabs,#strip{display:flex;gap:12px;overflow:auto;scrollbar-width:thin;scrollbar-color:#376095 transparent}
 .tabs{padding-bottom:16px;gap:4px}
@@ -157,6 +171,9 @@ dialog::backdrop{background:#020611e8;backdrop-filter:blur(5px)}
   .viewtop,.viewbase{padding:11px}.viewtop strong{font-size:13px}
 }
 @media(max-width:870px){
+  .launchers{grid-template-columns:1fr}
+  .launchers div{padding:17px 0;border:0;border-top:1px solid var(--line)}
+  .launchers dd{margin-top:6px}
   .lab{grid-template-columns:1fr 1fr;min-height:0}
   #viewport{grid-area:1/1/2/3;min-height:clamp(420px,65dvh,610px);border-bottom:1px solid var(--line)}
   aside{padding:18px}.left{border-right:1px solid var(--line)}.top{height:65px}.top nav{gap:14px;font-size:14px}
@@ -165,8 +182,9 @@ dialog::backdrop{background:#020611e8;backdrop-filter:blur(5px)}
   .stagegrid{grid-template-columns:1fr}.setshot{aspect-ratio:16/9}#places{grid-template-columns:repeat(5,1fr)}
   .cards{gap:10px}.end{margin-top:42px}.cards p{font-size:14px}
 }
+@media(max-width:760px){.top nav{display:none}}
 @media(max-width:690px){
-  .wrap{width:91%}.top nav{display:none}.top{height:59px}.logo{font-size:18px;gap:6px}.logo img{width:34px}.ghost{font-size:13px;padding:6px 11px;gap:8px}
+  .wrap{width:91%}.top{height:59px;gap:8px}.logo{font-size:18px;gap:6px}.logo img{width:34px}.ghost{font-size:13px;padding:6px 11px;gap:8px}
   .hero{height:auto;display:flex;flex-direction:column;align-items:stretch}.heroart{inset:auto;position:relative;width:100%;height:clamp(260px,81vw,415px);mask-image:linear-gradient(#000 77%,transparent)}
   .heroart video{object-position:44% 45%;transform:scale(1.12) translateX(5%)}
   .heroart:after{background:linear-gradient(90deg,#071533,transparent 17%,transparent 85%,#071632 99%)}.lead{margin-top:-22px;padding-bottom:0}

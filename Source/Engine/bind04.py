@@ -37,11 +37,16 @@ def soften(g,idx,w,radius):
     return out
 
 def add_supports(g):
+    from shoulder_contour import profile,support_offset
+    g.collar_profile=profile(g)
     for side in ['L','R']:
         s='.'+side
         for helper,child,parent in [('elbowSupport','forearm','upperarm'),('kneeSupport','shin','thigh'),
                 ('shoulderSupport','upperarm','clavicle'),('kneeQuarterSupport','shin','thigh'),('kneeThreeQuarterSupport','shin','thigh')]:
-            g.add(helper+s,parent+s,g.rows[child+s])
+            pivot=g.rows[child+s]
+            if helper=='shoulderSupport':
+                pivot=pivot+support_offset(g,side)
+            g.add(helper+s,parent+s,pivot)
             g.guides[helper+s]['source']='Derived bend support for '+child+s
 
 def distribute(names,cols,seq,f,scale):
@@ -64,9 +69,9 @@ def diffuse_shoulder(g,sign,sh,el,region,clav):
     dx=x-abs(sh[0])
     shaft=unit(el-sh)
     along=(q-sh)@shaft
-    cap=dx-.42*dz
-    major=ramp(cap,-.078,.048)
-    major=np.maximum(major,ramp(along,.038,.115)*region)
+    cap=dx-.26*dz
+    major=ramp(cap,-.079,.064)
+    major=np.maximum(major,ramp(along,.027,.114)*region)
     envelope=np.maximum(region+clav,
             ramp(x,.024,abs(sh[0])-.017)*ramp(dz,-.115,.015)*ramp(dz,.088,.045)*ramp(abs(dy),.074,.022))
     outer=major*major*envelope
@@ -86,14 +91,20 @@ def diffuse_shoulder(g,sign,sh,el,region,clav):
     coord=tuple(ix.T)
     cnt=np.zeros(dims,'f4')
     np.add.at(cnt,coord,1.)
-    sigma=.0108/step
-    den=gaussian_filter((cnt>0).astype('f4'),sigma,truncate=3.)
-    den=np.maximum(map_coordinates(den,loc.T,order=1),1e-7)
-    for field in (outer,leading,shoulder):
-        grid=np.zeros(dims,'f4')
-        np.add.at(grid,coord,field[ids])
-        blurred=gaussian_filter(grid/np.maximum(cnt,1.),sigma,truncate=3.)
-        field[ids]=map_coordinates(blurred,loc.T,order=1)/den
+    # Blend across the axillary fold so it can unfold without a sharp
+    # jump in stretch, keeping the back of the upper arm independent.
+    def diffuse(fields,radius,fade=None):
+        sigma=radius/step
+        den=gaussian_filter((cnt>0).astype('f4'),sigma,truncate=3.)
+        den=np.maximum(map_coordinates(den,loc.T,order=1),1e-7)
+        for field in fields:
+            grid=np.zeros(dims,'f4')
+            np.add.at(grid,coord,field[ids])
+            blurred=gaussian_filter(grid/np.maximum(cnt,1.),sigma,truncate=3.)
+            target=map_coordinates(blurred,loc.T,order=1)/den
+            if fade is None:field[ids]=target
+            else:field[ids]+=fade[ids]*(target-field[ids])
+    diffuse((outer,leading,shoulder),.016)
     blend=ramp(x,.018,.046)*ramp(dx,.120,.067)*ramp(dz,.090,.052)*ramp(dz,-.128,-.061)*ramp(abs(dy),.094,.042)
     # The last part of the upper arm must give way to the elbow pivot.
     blend*=ramp(along,.114,.070)
@@ -104,8 +115,47 @@ def diffuse_shoulder(g,sign,sh,el,region,clav):
     axilla=1.38*upper*np.maximum(0.,1.-upper-sup-cl)*ramp(dz,.008,-.053)
     link=np.minimum(upper,axilla*.57)
     upper-=link;sup+=link
+    # The crest above the arm pivot follows the collar more closely than
+    # the shaft. Give the half-rotation support the shared load rather
+    # than averaging two distant rotations and flattening the deltoid.
+    # A level arm puts even the fingertips at crest height. End collar
+    # weight before the elbow, independent of how high the arm is held.
+    crest=.25*ramp(dz,-.026,.042)*ramp(along,.114,.070)
+    cl+=crest*(upper+sup)
+    upper*=1.-crest
+    sup*=1.-crest
+    shared=np.minimum(np.minimum(upper,cl),.38*sup)
+    upper-=shared
+    cl-=shared
+    sup+=shared*2.
+    # A sloping collar leaves a taller cap above the arm pivot. Keep the
+    # medial crest on the collar during abduction, with a wider transition
+    # into the outer deltoid. Ramps are fractions of measured stature.
+    neck_release=None
+    drop=g.normalized('neck')[2]-sh[2]
+    if drop>.052:
+        # The extra curvature can invert sparse shoulder triangles. Fade
+        # it in over 16–32 typical edges across the shoulder.
+        cap_rows=(abs(dx)<.065)&(abs(dy)<.065)&(dz>0.)&(dz<.065)
+        surface=g.t[cap_rows[g.t].all(1)]
+        if len(surface):
+            p=q[surface]
+            spacing=np.median(length(p-np.roll(p,1,axis=1)))
+            resolution=ramp(spacing,.075/16,.075/32)
+            if resolution>0.:
+                strength=resolution*ramp(drop,.052,.064)
+                carry=.97*strength*ramp(dx,.042,-.052)*ramp(dz,-.027,.053)*ramp(dz,.100,.060)
+                cl+=carry*(upper+sup)
+                upper*=1.-carry
+                sup*=1.-carry
+                fade=strength*ramp(x,.024,.074)*ramp(dx,.080,.023)*ramp(dz,-.052,.010)*ramp(dz,.11,.064)
+                diffuse((upper,sup,cl),.029,fade)
+                # Three arm influences leave only one slot over the cap.
+                # Transfer residual neck/head mass to the chest so the
+                # fourth slot cannot snap between neck and moving shoulder.
+                neck_release=strength*ramp(x,.049,.096)*ramp(dz,.121,.067)
     total=np.maximum(upper+sup+cl,1.)
-    return (upper/total).astype('f4'),(sup/total).astype('f4'),(cl/total).astype('f4')
+    return (upper/total).astype('f4'),(sup/total).astype('f4'),(cl/total).astype('f4'),neck_release
 
 def reduce_cols(cols,n):
     """Keep the strongest four targets. Sort ties deterministically and clear unused ids."""
@@ -136,6 +186,20 @@ def reduce_cols(cols,n):
     w/=mass
     return j,w,loss
 
+def lateral_forearm(q,el,wr,sign):
+    """Follow the actual forearm, including thumbs outside the upper arm ray."""
+    axis=unit(wr-el)
+    shaft=length(wr-el)
+    depth=(q-el)@axis
+    radius=length(q-el-depth[:,None]*axis)
+    width=np.clip(.85*shaft,.083,.112)
+    sleeve=ramp(radius,width+.038,width)*ramp(depth,shaft+.198,shaft+.148)
+    # A splayed thumb or a bent palm can leave even the forearm corridor.
+    # Require forward progress past the elbow before claiming this wider cap.
+    palm=ramp(length(q-wr),.182,.151)*ramp(depth,.45*shaft,.92*shaft)
+    lateral=ramp(sign*(q[:,0]-el[0]),-.044,-.005)
+    return lateral*ramp(depth,-.067,-.024)*np.maximum(sleeve,palm)
+
 def shoulder_share(g,side,sign):
     # Estimate a diagonal boundary through the deltoid. For separated arms,
     # override the entire distal region with its connected sleeve / hand.
@@ -144,6 +208,12 @@ def shoulder_share(g,side,sign):
     x=q[:,0]*sign;z=q[:,2]
     shaft=unit(elbow-shoulder)
     h=shoulder[2];u=abs(shoulder[0])
+    if side in getattr(g,'lateral',()):
+        reach=(q-shoulder)@shaft
+        dist=length(q-shoulder-reach[:,None]*shaft)
+        opening=ramp(x,u-.036,u+.052)*ramp(z,h-.135,h-.056)
+        sleeve=ramp(reach,.009,.091)*ramp(dist,.145,.075)
+        return np.maximum(opening*ramp(z,h+.11,h+.06),sleeve).astype('f4')
     axis_x=np.interp(z,[wrist[2],elbow[2],h],[abs(wrist[0]),abs(elbow[0]),u])
     depth=np.interp(z,[wrist[2],elbow[2],h],[wrist[1],elbow[1],shoulder[1]])
     band=np.abs(q[:,1]-depth)
@@ -206,10 +276,13 @@ def shoulder_share(g,side,sign):
     return np.clip(soft,0,1).astype('f4')
 
 def digit_weights(g,names,cols,side):
+    if side in getattr(g,'reduced_hands',{}):
+        from handfield import attach
+        return attach(g,names,cols,side)
     # Surface distance prevents a finger from inheriting the motion of a nearby digit.
     s='.'+side
-    digits=[k for k in ('thumb',*DIGITS) if k+s in g.digit_samples]
-    if len(digits)!=5:return
+    digits=[k for k in ('thumb',*DIGITS,'extra') if k+s in g.digit_samples]
+    if len(digits)<4:return
     q=g.q
     wrist=g.arms[side][2]
     hand=cols[names.index('hand'+s)]
@@ -224,7 +297,7 @@ def digit_weights(g,names,cols,side):
         dist=dijkstra(graph,indices=seed,min_only=True,directed=True,limit=.05)
         distances.append(dist)
     distances=np.stack(distances,axis=1)
-    best=distances.argmin(1);mind=distances.min(1)
+    mind=distances.min(1)
     hand_mass=hand[cells].astype('f4').copy()
     total=np.zeros(len(cells),'f4')
     pts=q[cells]
@@ -239,7 +312,13 @@ def digit_weights(g,names,cols,side):
         w2=ramp(f2,-.005,.005)
         edge=distances[:,k]
         reach=np.nan_to_num(edge-np.minimum(mind,.051),posinf=.25)
-        influence=ramp(u,-.0055,.0085)*ramp(edge,.022,.005)*ramp(reach,.0075,0.)
+        # Keep the web anchored to the palm while the finger bends.
+        root=ramp(u,-.0055,.0085) if d=='thumb' else ramp(u,-.002,.011)
+        influence=root*ramp(edge,.022,.005)*ramp(reach,.0075,0.)
+        # An observed shaft is an anchor. Release competing finger
+        # influence smoothly as we cross the web, while still allowing
+        # shared weights on genuinely ambiguous rows in the web itself.
+        influence*=np.where(reach>0.,ramp(mind,0.,.005),1.)
         if d=='thumb':
             influence*=ramp(length(pts-wrist),.009,.025)
         total+=influence
@@ -277,6 +356,7 @@ def crosses_midline(g,near):
     return bool(len(np.intersect1d(ids,np.intersect1d(left,right))))
 
 def bind(g):
+    from shoulder_fit import elbow_width,elbow_mix,refine
     add_supports(g)
     names=list(g.rows)
     q=g.q.astype('f4')
@@ -284,6 +364,8 @@ def bind(g):
     cols={}
     arms={}
     clavicles={}
+    neck_release=[]
+    widths=[]
     for side,sign in [('L',1),('R',-1)]:
         s='.'+side
         sh,el,wr=g.arms[side]
@@ -292,7 +374,15 @@ def bind(g):
         # between clavicle, support and upper arm. No double transformations.
         coat=ramp(sign*x,.020,abs(sh[0])+.012)*ramp(z,sh[2]-.110,sh[2]+.015)*ramp(z,.875,.823)
         coat*=ramp(np.abs(y-sh[1]),.125,.043)
-        outer,lifting,clav=diffuse_shoulder(g,sign,sh,el,region,coat*(1.-region))
+        outer,lifting,clav,release=diffuse_shoulder(g,sign,sh,el,region,coat*(1.-region))
+        if side in getattr(g,'lateral',()):
+            # In a high open pose the lower arm may point well away from the
+            # shoulder-to-elbow line. End both collar supports at the elbow.
+            distal=lateral_forearm(q,el,wr,sign).astype('f4')
+            outer+=(1.-outer)*distal
+            lifting*=1.-distal
+            clav*=1.-distal
+        if release is not None:neck_release.append(release)
         clavicles[side]=clav
         arms[side]=outer+lifting
         fore=unit(wr-el)
@@ -301,8 +391,8 @@ def bind(g):
         bend_axis=unit(fore+upper)
         near_elbow=(q-el)@bend_axis
         wrist=ramp(near_wrist,-.021,.019)
-        # Broaden the flexion crease on the inside and keep the olecranon round.
-        fore_mix=ramp(near_elbow,-.052,.052)*ramp(outer,.14,.93)
+        widths.append(elbow_width(q,outer,near_elbow,sh,el,wr))
+        fore_mix=elbow_mix(near_elbow,widths[-1],outer)
         elbow_share=2.*fore_mix*(1.-fore_mix)
         lower=fore_mix**2
         cols[names.index('clavicle'+s)]=clav
@@ -325,61 +415,35 @@ def bind(g):
     pooled=bool(np.quantile(y[z<.125],.995)-g.core_y>.188)
     if pooled:
         g.notes['trailing_cloth']='Floor-length geometry behind the legs. Check cape and feet on motion.'
-    low_bridge=np.clip(np.min(bridge),.048,.335) if len(bridge) else .166
-    if not occluded and len(bridge)>=6:
-        # Avoid cross-leg leakage when vertices approach the centre by less than 1% of height.
-        mid_width=.001+.035*ramp(z,.365,.469)
-    else:
-        mid_width=((.021 if tight else .099)*ramp(z,low_bridge-.065,low_bridge+.006) if occluded else 0.)+.010
-    positive=ramp(x,-mid_width,mid_width)
-    hip_mix=ramp(z,.562,.435)
-    hip_mix*=1.-ramp(z,.376,.482)*.46*ramp(np.abs(x),.045,.004)
-    if pooled:
-        hip_mix*=ramp(y-g.core_y,.112,.039)
-    if occluded:
-        hip_mix*=1.-.09*ramp(z,.34,.45)
-    legs=rest*hip_mix
-    trunk=rest-legs
-    for side,sign in [('L',1),('R',-1)]:
-        s='.'+side
-        hip,knee,heel,ball=g.legs[side]
-        area=legs*(positive if sign>0 else (1.-positive))
-        foot=ramp(z-heel[2],.049,-.016)
-        toe=ramp((q-ball)@unit(ball-heel),-.021,.027)
-        if occluded:foot*=ramp(z,.101,.058)
-        cols[names.index('foot'+s)]=area*foot*(1.-toe)
-        cols[names.index('toe'+s)]=area*foot*toe
-        ax=unit(unit(knee-hip)+unit(heel-knee))
-        z_knee=(q-knee)@ax
-        # Subdivide the pivot to limit radius loss during crouches.
-        u=ramp(z_knee,-.058,.058)
-        seq=['thigh','kneeQuarterSupport','kneeSupport','kneeThreeQuarterSupport','shin']
-        distribute(names,cols,[r+s for r in seq],u,area*(1.-foot))
-        if occluded:
-            # At the centre of a skirt only two bend influences can fit per side.
-            middle=ramp(abs(x),mid_width+.047,mid_width-.001)
-            b=1.-abs(2.*u-1.)
-            for joint,f in zip(seq,(1.-u-.5*b,0.,b,0.,u-.5*b)):
-                k=names.index(joint+s)
-                cols[k]=cols[k]*(1.-middle)+area*(1.-foot)*middle*f
-    p0,p1,p2,p3,p4=[g.normalized(k) for k in ['pelvis','spine','chest','neck','head']]
-    a=ramp(z,p0[2]-.005,p1[2]+.042)
-    b=ramp(z,p1[2]+.013,p2[2]+.051)
-    b=np.maximum(b,ramp(abs(x),.018,.051)*ramp(z,.571,.654))
+    from bendfield import solve_lower,torso
+    trunk=solve_lower(q,g.t,g.legs,occluded,rest,names,cols,pooled,g.core_y)
+    p3,p4=[g.normalized(k) for k in ['neck','head']]
+    a,b=torso(z)
     c=ramp(z,p3[2]-.055,p3[2]+.008)
     d=ramp(z,p4[2]-.046,p4[2]+.009)
     # Prevent the jaw from stretching during an ordinary head turn.
     d=np.maximum(d,ramp(z,.818,.861)*ramp(p4[1]-y,.012,.045))
+    for release in neck_release:
+        c*=1.-release
+        d*=1.-release
     cols[names.index('pelvis')]=trunk*(1.-a)
     cols[names.index('spine')]=trunk*a*(1.-b)
-    cols[names.index('chest')]=trunk*b*(1.-c)*(1.-d)
+    cols[names.index('chest')]=trunk*a*b*(1.-c)*(1.-d)
     cols[names.index('neck')]=trunk*c*(1.-d)
     cols[names.index('head')]=trunk*d
     j,w,loss=reduce_cols(cols,len(q))
+    j,w,shoulders=refine(g,names,j,w,widths)
+    from pose_fit import refine as refine_poses
+    articulation=refine_poses(g,names,j,w)
     counts=np.bincount(j.ravel(),weights=w.ravel(),minlength=len(names))
     for role,mass in zip(names,counts):
+        # A shared panel spends both sides' four slots on the half bends.
+        if role.startswith(('kneeQuarterSupport','kneeThreeQuarterSupport')) and names.index(role) not in cols:
+            continue
         if mass<.25:g.issues[role]='Little or no skin influence'
     g.stats=dict(max_discarded_mass=loss,weight_sum_max_error=float(np.abs(w.sum(1)-1.).max()),weighted_vertices=dict(zip(names,counts)),welded_points=len(q))
+    g.stats['shoulders']=shoulders
+    g.stats['articulation']=articulation
     return dict(roles=np.array(names),parent=np.array([names.index(g.guides[k]['parent']) if g.guides[k]['parent'] else -1 for k in names]),world_cm=np.array(list(g.rows.values())),joints=j,weights=w,dense_reach=True)
 
 def layered(g,parts,mapping,fit,out):
@@ -396,7 +460,7 @@ def layered(g,parts,mapping,fit,out):
         if i in mapping:
             idx=mapping[i]
             J,W=j[idx],w[idx];method='Body correspondence'
-        elif np.min(p[:,2])>.852 or (any(k in label for k in ('hair','braid','earring','crown','chignon','lashes','brow','iris','eye ','lid detail','scalp','beard','teeth')) and np.max(p[:,2])>.85):
+        elif np.min(p[:,2])>.852 or (any(k in label for k in ('hair','groom','braid','earring','crown','chignon','lashes','brow','iris','eye ','lid detail','scalp','beard','teeth')) and np.max(p[:,2])>.85):
             J=np.zeros((len(p),4),'u2');W=np.zeros((len(p),4),'f4')
             J[:,0]=names.index('head');W[:,0]=1.
             method='Head attachment'
